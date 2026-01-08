@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组</title>
+    <g id="2.6.3工单统计--PC" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="服务效率" transform="translate(-20.000000, -178.000000)">
+            <g id="编组" transform="translate(20.000000, 178.000000)">
+                <rect id="矩形" x="0" y="0" width="24" height="24"></rect>
+                <g id="编组-6" transform="translate(4.000000, 4.000000)">
+                    <path d="M7.99980567,16.0002202 L1,16 C0.44771525,16 6.76353751e-17,15.5522847 0,15 L0,9 C-6.76353751e-17,8.44771525 0.44771525,8 1,8 L1,11 C1,11.5522847 1.44771525,12 2,12 L6,12 C6,13.6357306 6.7854695,15.0880049 7.99980567,16.0002202 Z" id="形状结合" fill="#317DFF"></path>
+                    <path d="M10,0 C10.5522847,-1.01453063e-16 11,0.44771525 11,1 L11,7 C8.5811085,7 6.56339924,8.71766536 6.10005628,10.999812 L3,11 C2.44771525,11 2,10.5522847 2,10 L2,1 C2,0.44771525 2.44771525,1.01453063e-16 3,0 L10,0 Z" id="形状结合" fill="#317DFF"></path>
+                    <rect id="矩形备份-5" fill="#FFFFFF" x="4" y="2" width="5" height="1" rx="0.5"></rect>
+                    <rect id="矩形备份-6" fill="#FFFFFF" x="4" y="5" width="3" height="1" rx="0.5"></rect>
+                    <path d="M11,8 L11,12 L15,12 C15,14.209139 13.209139,16 11,16 C8.790861,16 7,14.209139 7,12 C7,9.790861 8.790861,8 11,8 Z" id="形状结合备份-2" fill="#00D6B9"></path>
+                    <path d="M12,7 C14.209139,7 16,8.790861 16,11 L12,10.999 Z" id="形状结合备份-3" fill="#00D6B9"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,115 @@
+.ys-select-popper {
+  margin-top: 8px !important;
+  margin-bottom: 8px !important;
+  padding: 8px 0;
+  .el-select-dropdown__item.is-disabled {
+    color: #c0c4cc !important;
+  }
+  .el-select-group__title {
+    padding-left: 15px;
+    font-family: PingFangSC-Medium;
+    color: $color-flat;
+    font-size: 12px;
+    line-height: 30px;
+  }
+  .el-select-group__wrap:not(:last-of-type) {
+    padding-bottom: 0;
+  }
+  .el-select-group__wrap:not(:last-of-type)::after {
+    content: '';
+    position: absolute;
+    display: block;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: #e4e7ed;
+    width: 100%;
+  }
+  // 下拉选择框
+  .el-select {
+    .el-select-dropdown {
+      top: 8px !important;
+      left: 0px !important;
+      border: 0px solid #e4e7ed;
+    }
+  }
+  .popper__arrow {
+    display: none;
+  }
+  &:not(.is-multiple) {
+    .el-select-dropdown__list {
+      .el-select-dropdown__item.selected {
+        background: $color-flat !important;
+        color: #333;
+      }
+      .el-select-dropdown__item.selected:after {
+        color: #333;
+      }
+    }
+  }
+  &.is-multiple .el-select-dropdown__item.selected {
+    span {
+      font-weight: bold !important;
+    }
+  }
+  .el-dropdown-menu__item {
+    font-size: 13px;
+    font-family: PingFangSC-Regular, PingFang SC, Microsoft YaHei;
+    font-weight: 400;
+    color: #666666;
+    height: 32px;
+    line-height: 32px;
+    &:hover {
+      background: #fafafa;
+    }
+  }
+  .el-select-dropdown__list {
+    padding: 0;
+    .el-select-dropdown__item.selected {
+      font-size: 13px;
+      font-family: PingFangSC-Regular, PingFang SC, Microsoft YaHei;
+      font-weight: 400;
+    }
+    // .el-select-dropdown__item.selected:after {
+    //   position: absolute;
+    //   right: 12px;
+    //   font-family: element-icons;
+    //   content: '\e6da';
+    //   font-size: 14px;
+    //   font-weight: 700;
+    //   top: 1px;
+    // }
+    .el-select-dropdown__item {
+      font-size: 13px;
+      font-family: PingFangSC-Regular, PingFang SC, Microsoft YaHei;
+      font-weight: 400;
+      color: #666666;
+      height: 32px;
+      line-height: 32px;
+    }
+    .el-select-dropdown__item.hover,
+    .el-select-dropdown__item:hover {
+      background: #fafafa;
+    }
+  }
+}
+
+.el-dropdown-link {
+  cursor: pointer;
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.ys-select-mini {
+  border: 1px solid $color-primary;
+  height: 18px;
+  border-radius: 2px;
+  font-size: 12px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: $color-primary;
+  line-height: 17px;
+  padding: 0 8px;
+}

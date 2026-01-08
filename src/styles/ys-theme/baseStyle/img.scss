@@ -1,0 +1,15 @@
+.ys-empty-data {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  img {
+    height: 150px;
+  }
+  p {
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #939ea9;
+    line-height: 20px;
+  }
+}

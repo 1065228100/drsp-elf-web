@@ -1,0 +1,54 @@
+.el-form {
+  .el-form-item {
+    margin-bottom: 16px;
+
+    .el-form-item__label {
+      font-size: 14px;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 500;
+      color: #253044;
+      line-height: 32px;
+    }
+
+    .el-form-item__content {
+      padding-left: 20px;
+      line-height: 32px;
+
+      .ys-formInfo {
+        font-size: 12px;
+        font-family: PingFangSC-Regular, PingFang SC;
+        font-weight: 400;
+        color: #b3b9c1;
+        line-height: 17px;
+        margin-left: 8px;
+      }
+
+      font-size: 14px;
+      font-family: PingFangSC-Regular,
+      PingFang SC;
+      font-weight: 400;
+      color: #354052;
+    }
+  }
+
+  // .el-form-item.is-required {
+  //   .el-form-item__label::after {
+  //     content: '*';
+  //     color: #ec4b35;
+  //     margin-right: 0;
+  //     margin-left: 4px;
+  //     display: inline-block;
+  //     width: 8px;
+  //   }
+
+  //   /* 隐藏原来的星号 */
+  //   .el-form-item__label::before {
+  //     display: none;
+  //   }
+  // }
+  .el-form-item:not(.is-required) {
+    .el-form-item__label {
+      padding-right: 12px;
+    }
+  }
+}

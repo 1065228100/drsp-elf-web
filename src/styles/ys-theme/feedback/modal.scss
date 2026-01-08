@@ -1,0 +1,228 @@
+.ys-modal-icon {
+  width: 30px;
+  height: 24px;
+}
+.ys-modal {
+  width: 440px;
+  background: #ffffff;
+  box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  padding: 24px;
+  .ys-modal-title-word {
+    font-size: 16px;
+    font-family: PingFangSC-Medium;
+    color: #354052;
+    line-height: 24px;
+    vertical-align: top;
+    margin-left: 5px;
+  }
+  .ys-modal-close {
+    float: right;
+    cursor: pointer;
+  }
+  .ys-modal-content {
+    margin-left: 40px;
+    margin-top: 12px;
+  }
+  .ys-modal-content-addition {
+    border-radius: 2px;
+    border: 1px solid #e8e8e8;
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #666666;
+    padding: 8px 12px;
+    margin-left: 40px;
+    margin-top: 16px;
+  }
+  .ys-modal-buttons {
+    margin-top: 24px;
+    text-align: right;
+    font-size: 0;
+    .ys-modal-buttons-left {
+      float: left;
+    }
+    .ys-modal-buttons-cancel {
+      margin-right: 4px;
+    }
+  }
+  .ys-modal-deleteBox {
+    width: 60px;
+    height: 60px;
+    background: #eeeeee;
+    text-align: center;
+    line-height: 60px;
+    color: #ff3d4b;
+    border-radius: 50%;
+    display: inline-block;
+    .ys-modal-delete {
+      font-size: 24px;
+      vertical-align: top;
+      line-height: 60px;
+    }
+  }
+  &.ys-modal-deleteIcon {
+    .ys-modal-title-word {
+      line-height: 60px !important;
+    }
+    .ys-modal-content {
+      margin-left: 70px;
+    }
+  }
+  .ys-modal-content {
+    margin-left: 40px;
+  }
+}
+
+.ys-dialog {
+  border-radius: 8px;
+  display: flex;
+  display: -ms-flex; /* 兼容IE */
+  flex-direction: column;
+  -ms-flex-direction: column; /* 兼容IE */
+  margin: 0 !important;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-height: calc(100% - 30px);
+  max-width: calc(100% - 30px);
+  .el-dialog__wrapper {
+    /*隐藏ie和edge中遮罩的滚动条*/
+    overflow: hidden;
+  }
+  .el-dialog__header {
+    border-bottom: 1px solid #e8e8e8;
+    padding: 14px 24px 11px;
+    .el-dialog__title {
+      font-size: 16px;
+      font-family: PingFangSC-Medium;
+      color: #333333;
+    }
+    .el-dialog__headerbtn {
+      top: 17px;
+    }
+  }
+  .el-dialog__body {
+    padding-top: 23px;
+    padding-bottom: 23px;
+    padding-right: 24px;
+    padding-left: 24px;
+    max-height: 100%;
+    flex: 1;
+    -ms-flex: 1 1 auto; /* 兼容IE */
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .el-dialog__footer {
+    padding-bottom: 10px;
+    border-top: 1px solid #e8e8e8;
+  }
+}
+
+.ys-modal-process {
+  width: 560px;
+  background: #ffffff;
+  box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.1);
+  .ys-modal-process-title {
+    height: 56px;
+    line-height: 56px;
+    border-bottom: 1px solid #e8e8e8;
+    font-size: 18px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #333333;
+    padding-left: 24px;
+  }
+  .ys-modal-process-buttons {
+    text-align: right;
+    padding: 24px;
+  }
+  .ys-modal-content-addition {
+    border-radius: 2px;
+    border: 1px solid #e8e8e8;
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #666666;
+    padding: 8px 12px;
+    margin-left: 40px;
+    margin-top: 16px;
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+
+  .ys-modal-process-barContainer {
+    padding: 24px 24px 0 24px;
+    .ys-modal-process-barContainer-info {
+      font-size: 16px;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #333333;
+      line-height: 22px;
+    }
+    .el-progress.is-exception .el-progress-bar__inner {
+      background-color: #ec4b35;
+    }
+    .el-progress.is-success .el-progress-bar__inner {
+      background-color: #5dd333;
+    }
+    .el-progress.is-warning .el-progress-bar__inner {
+      color: #ffbb54;
+    }
+    .el-icon-circle-close {
+      color: #ec4b35;
+      &:before {
+        content: "\e79d" !important;
+      }
+    }
+    .el-icon-circle-check {
+      color: #5dd333;
+      &:before {
+        content: "\e79c" !important;
+      }
+    }
+    .el-icon-warning {
+      color: #ffbb54;
+    }
+    .el-progress-bar__outer {
+      background: #f0f2f5 !important;
+    }
+    .ys-modal-process-barContainer-info {
+      font-size: 16px;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #333333;
+      line-height: 22px;
+    }
+  }
+}
+
+.ys-modal-form {
+  width: 560px;
+  background: #ffffff;
+  box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.1);
+  .ys-modal-form-title {
+    height: 56px;
+    line-height: 56px;
+    border-bottom: 1px solid #e8e8e8;
+    font-size: 18px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #333333;
+    padding-left: 24px;
+  }
+  .ys-modal-close {
+    float: right;
+    cursor: pointer;
+    margin: 19px 24px;
+  }
+  .ys-modal-form-container {
+    padding: 24px;
+  }
+  .ys-modal-form-buttons {
+    text-align: right;
+    padding: 12px 24px;
+    border-top: 1px solid #e8e8e8;
+  }
+}

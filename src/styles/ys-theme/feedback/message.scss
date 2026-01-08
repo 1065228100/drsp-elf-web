@@ -1,0 +1,96 @@
+.ys-message {
+  width: 421px;
+  min-height: 40px;
+  background: #ffffff;
+  box-shadow: 0px 6px 12px 0px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  border: 1px solid #b3d1ec;
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.9);
+  line-height: 39px;
+  padding: 0 16px;
+  .ys-message-icon {
+    margin-right: 9px;
+    font-size: 18px;
+    vertical-align: top;
+    margin-top: 11px;
+  }
+  .ys-alert-close {
+    float: right;
+    cursor: pointer;
+    font-size: 8px;
+    line-height: 40px;
+    color: rgba(0, 0, 0, 0.6);
+  }
+  .ys-message-content {
+    width: calc(100% - 35px);
+    display: inline-block;
+    line-height: 20px;
+    margin-top: 9px;
+  }
+}
+
+.ys-message--normal {
+  .ys-message-icon {
+    color: #165dff;
+  }
+}
+
+.ys-message--question {
+  .ys-message-icon {
+    color: #ff7d00;
+  }
+}
+
+.ys-message--success {
+  .ys-message-icon {
+    color: #00b42a;
+  }
+}
+
+.ys-message--warning2 {
+  .ys-message-icon {
+    color: #ffbb54;
+  }
+}
+
+.ys-message--error {
+  .ys-message-icon {
+    color: #f53f3f;
+  }
+}
+
+.ys-message--loading {
+  .ys-message-icon {
+    color: #0052d9;
+    animation: spin 2s linear infinite, fade 2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+
+.ys-message--short {
+  width: 200px;
+}
+
+.ys-message--long {
+  width: 550px;
+}

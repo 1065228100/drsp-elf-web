@@ -1,0 +1,21 @@
+$color-primary: #2c68ff;
+$color-light: #{$color-primary}dd;
+$color-heavy: #{$color-primary}ee;
+$color-midlight: #{$color-primary}33;
+$color-flat: #{$color-primary}0d;
+
+.ys-color-primary {
+  background: $color-primary;
+}
+.ys-color-light {
+  background: $color-light;
+}
+.ys-color-heavy {
+  background: $color-heavy;
+}
+.ys-color-flat {
+  background: $color-flat;
+}
+.ys-color-midlight {
+  background: $color-midlight;
+}

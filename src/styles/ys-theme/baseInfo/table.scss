@@ -1,0 +1,196 @@
+.ys-pagination-container {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 32px;
+  padding: 20px 0 0 0;
+  height: 52px;
+
+  .ys-totalWord {
+    font-size: 14px;
+    // font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #666666;
+    display: inline;
+    float: left;
+    margin-top: 8px;
+  }
+
+  .ys-pageDiv {
+    display: inline;
+    float: right;
+
+    .el-pagination__jump {
+      margin-left: 0;
+    }
+
+    .el-pagination.is-background .btn-prev:disabled,
+    .el-pagination.is-background .btn-next:disabled {
+      background: #ffffff;
+      border-radius: 2px;
+      border: 1px solid #e8e8e8;
+      color: #bfbfbf;
+    }
+
+    .el-pagination.is-background .btn-prev,
+    .el-pagination.is-background .btn-next {
+      background: #ffffff;
+      border-radius: 2px;
+      border: none !important;
+      color: #595959;
+    }
+
+    .el-pagination.is-background .btn-next {
+      margin-right: 25px;
+    }
+
+    .el-pagination.is-background .btn-prev:not(:disabled):hover,
+    .el-pagination.is-background .btn-next:not(:disabled):hover {
+      color: $color-primary;
+    }
+
+    .el-pagination.is-background .el-pager li:not(.disabled).active {
+      border-radius: 2px;
+      border: 1px solid $color-primary;
+      font-size: 14px;
+      // font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: $color-primary;
+      background-color: #fff;
+      line-height: 27px;
+    }
+
+    .el-pagination.is-background .el-pager li {
+      background: #ffffff;
+      border-radius: 2px;
+      border: 1px solid #e8e8e8;
+      font-size: 14px;
+      // font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #666666;
+      line-height: 27px;
+      min-width: 28px;
+    }
+
+    .el-pagination.is-background .el-pager li:hover {
+      color: $color-primary;
+    }
+  }
+
+  .ys-page-size {
+    float: left;
+    width: 100px;
+    margin-left: 12px;
+  }
+}
+
+.ys-pagination-container.hidden {
+  display: none;
+}
+
+.el-table th.el-table__cell.is-leaf {
+  padding: 0;
+  height: 48px;
+  background: #f7f9fc !important;
+}
+
+.el-table th.el-table__cell>.cell {
+  font-size: 14px !important;
+  font-family: PingFangSC-Medium !important;
+  color: #000000 !important;
+  line-height: 20px !important;
+}
+
+.el-table th.el-table__cell.is-leaf {
+  border-bottom: 1px solid #e7e9ed !important;
+}
+
+.el-table td.el-table__cell>.cell {
+  font-size: 14px !important;
+  font-family: PingFangSC-Regular, PingFang SC !important;
+  font-weight: 400 !important;
+  color: rgba(51, 51, 51, 0.9) !important;
+  line-height: 20px !important;
+}
+
+.el-table .el-table__cell {
+  padding: 10px 0;
+}
+
+.el-table td.el-table__cell {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.el-table tbody tr:hover>td.el-table__cell {
+  background: #fafafa;
+}
+
+.el-table td:first-child .cell,
+.el-table th:first-child .cell {
+  padding-left: 24px !important;
+}
+
+.ys-table-img-container {
+  width: 80px;
+  height: 60px;
+}
+
+.ys-table-img-container--circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.ys-table-transfer {
+  .ys-table-transfer-container {
+    border: 1px solid #e8e8e8;
+    width: 440px;
+    height: 400px;
+
+    .ys-table-transfer-title {
+      height: 50px;
+      line-height: 50px;
+      font-size: 16px;
+      font-family: PingFangSC-Medium;
+      color: #333333;
+      padding-left: 16px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    display: inline-block;
+
+    .ys-table-transfer-searchBox {
+      padding: 16px 0 0 16px;
+    }
+  }
+
+  .ys-table-transfer-buttons {
+    display: inline-block;
+    width: 60px;
+    vertical-align: top;
+    height: 100%;
+    text-align: center;
+
+    .ys-table-transfer-button {
+      width: 26px;
+      height: 26px !important;
+      background: #f7f8f9;
+      border-radius: 2px;
+      text-align: center;
+      padding: 0;
+      line-height: 26px !important;
+    }
+
+    .ys-table-transfer-button--left {}
+
+    .ys-table-transfer-button--right {}
+  }
+
+  .ys-table-transfer-table {
+    padding: 16px;
+
+    .ys-table-transfer-table-container {
+      height: 270px;
+      overflow-y: auto;
+      border: 1px solid #E6E8EC;
+    }
+  }
+}

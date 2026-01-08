@@ -1,0 +1,465 @@
+<!-- 维修工单预览详情 -->
+<template>
+  <div class="orderPreviewDetail" v-loading="pageLoading">
+    <backToLastPage ref="backToLastPage" :lastPageUrl="backUrl" title="工单预览" />
+    <div class="pageContent">
+      <el-button type="primary" class="downloadFile" size="mini" @click="downloadFile">下载</el-button>
+      <el-container>
+        <el-header>
+          <div class="header-content">
+            <div class="header-info">
+              <img :src="orderDetail.shareLink" alt="二维码" class="qr-code" />
+              <h2 class="header-title">运维服务单</h2>
+              <div class="header-subtitle">数字化让运维变得更简单</div>
+            </div>
+          </div>
+        </el-header>
+        <el-main>
+          <el-row justify="center">
+            <el-col :span="20" class="center-content">
+              <div class="table-container">
+                <table class="service-table narrower-table">
+                  <tr>
+                    <td class="label">单号</td>
+                    <td class="value" colspan="5">{{ orderDetail.orderNo | filterStr }}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="6" class="section-title">服务机构</td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">客户商</td>
+                    <td class="value" colspan="5">{{ orderDetail.customerTenantName | filterStr }}</td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">报修机构</td>
+                    <td class="value" colspan="5">{{ orderDetail.customerName | filterStr }}</td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">报修地址</td>
+                    <td class="value" colspan="5">{{ orderDetail.address | filterStr }}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="6" class="section-title">报修信息</td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">报修人</td>
+                    <td class="value" colspan="2">{{ orderDetail.creatorName | filterStr }}</td>
+                    <td class="label" colspan="1">报修时间</td>
+                    <td class="value" colspan="2">{{ orderDetail.createTimeDesc | filterStr }}</td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">服务场景</td>
+                    <td class="value" colspan="5">{{ orderDetail.sceneName | filterStr }}</td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">设备名称</td>
+                    <td class="value" colspan="5">{{ orderDetail.originalDeviceAliasName | filterStr }}</td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">设备类型</td>
+                    <td class="value" colspan="5">{{ orderDetail.originalDeviceTypeName | filterStr }}</td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">故障类型</td>
+                    <td class="value" colspan="5">{{ orderDetail.originalFaultTypeName | filterStr }}</td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">故障描述</td>
+                    <td class="value" colspan="5">{{ orderDetail.description | filterStr }}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="6" class="section-title">故障图片</td>
+                  </tr>
+                  <tr>
+                    <td colspan="6" class="value">
+                      <el-row :gutter="20" justify="center">
+                        <el-col v-for="(image, index) in orderDetail.faultImgList" :key="index" :span="6">
+                          <div class="image-container">
+                            <img
+                              :src="image ? image : 'path/to/placeholder.jpg'"
+                              class="image"
+                              :alt="image ? '故障图片' : '暂无图片'"
+                            />
+                          </div>
+                        </el-col>
+                      </el-row>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="6" class="section-title">维修信息</td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">工程师</td>
+                    <td class="value" colspan="2">{{ orderDetail.engineerNames | filterStr }}</td>
+                    <td class="label" colspan="1">完工时间</td>
+                    <td class="value" colspan="2">{{ orderDetail.finishTimeDesc | filterStr }}</td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">服务商</td>
+                    <td class="value" colspan="2">{{ orderDetail.tenantName | filterStr }}</td>
+                    <td class="label" colspan="1">服务站点</td>
+                    <td class="value" colspan="2">{{ orderDetail.providerName | filterStr }}</td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">服务场景</td>
+                    <td class="value" colspan="5">{{ orderDetail.sceneName | filterStr }}</td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">设备名称</td>
+                    <td class="value" colspan="5">{{ orderDetail.deviceAliasName | filterStr }}</td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">设备类型</td>
+                    <td class="value" colspan="5">{{ orderDetail.deviceName | filterStr }}</td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">故障类型</td>
+                    <td class="value" colspan="5">{{ orderDetail.faultType | filterStr }}</td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">故障处理</td>
+                    <td class="value" colspan="5">{{ orderDetail.handleDescription | filterStr }}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="6" class="section-title">维修前图片</td>
+                  </tr>
+                  <tr>
+                    <td colspan="6" class="value">
+                      <el-row :gutter="20" justify="center">
+                        <template v-if="orderDetail.finishInfo && orderDetail.finishInfo.repairBeforeImg.length > 0">
+                          <el-col
+                            v-for="(image, index) in orderDetail.finishInfo.repairBeforeImg"
+                            :key="index"
+                            :span="6"
+                          >
+                            <div class="image-container">
+                              <img
+                                :src="image ? image.url : 'path/to/placeholder.jpg'"
+                                class="image"
+                                :alt="image ? '维修前图片' : '暂无图片'"
+                              />
+                            </div>
+                          </el-col>
+                        </template>
+                        <div class="notImg" v-else>暂无图片</div>
+                      </el-row>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="6" class="section-title">维修后图片</td>
+                  </tr>
+                  <tr>
+                    <td colspan="6" class="value">
+                      <el-row :gutter="20" justify="center">
+                        <template v-if="orderDetail.finishInfo && orderDetail.finishInfo.repairAfterImg.length > 0">
+                          <el-col
+                            v-for="(image, index) in orderDetail.finishInfo.repairAfterImg"
+                            :key="index"
+                            :span="6"
+                          >
+                            <div class="image-container">
+                              <img
+                                :src="image ? image.url : 'path/to/placeholder.jpg'"
+                                class="image"
+                                :alt="image ? '维修后图片' : '暂无图片'"
+                              />
+                            </div>
+                          </el-col>
+                        </template>
+                        <div class="notImg" v-else>暂无图片</div>
+                      </el-row>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="6" class="section-title">器材信息</td>
+                  </tr>
+                  <tr>
+                    <td colspan="6">
+                      <table
+                        class="inner-table"
+                        v-if="orderDetail.mergeEquipments && orderDetail.mergeEquipments.length > 0"
+                      >
+                        <thead>
+                          <tr>
+                            <th>ID</th>
+                            <th>器材名称</th>
+                            <th>品牌</th>
+                            <th>型号</th>
+                            <th>数量</th>
+                            <th>单位</th>
+                            <th>说明</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr v-for="(item, index) in orderDetail.mergeEquipments" :key="index">
+                            <td>{{ index + 1 }}</td>
+                            <td>{{ item.name | filterStr }}</td>
+                            <td>{{ item.brand | filterStr }}</td>
+                            <td>{{ item.modelNumber | filterStr }}</td>
+                            <td>{{ item.installQuantity | filterStr }}</td>
+                            <td>{{ item.unit | filterStr }}</td>
+                            <td>{{ item.memo | filterStr }}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <div class="notImg" v-else>暂无器材信息</div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="6" class="section-title">验收信息</td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">响应速度</td>
+                    <td class="value" colspan="1">
+                      <span v-if="orderDetail.comment">
+                        {{ orderDetail.comment && orderDetail.comment.speedStar }}
+                      </span>
+                      <span v-else>--</span>
+                    </td>
+                    <td class="label" colspan="1">服务态度</td>
+                    <td class="value" colspan="1">
+                      <span v-if="orderDetail.comment">
+                        {{ orderDetail.comment && orderDetail.comment.attitudeStar }}
+                      </span>
+                      <span v-else>--</span>
+                    </td>
+                    <td class="label" colspan="1">服务质量</td>
+                    <td class="value" colspan="1">
+                      {{ orderDetail.comment && orderDetail.comment.qualityStar }}
+                      <span v-if="orderDetail.comment"> </span>
+                      <span v-else>--</span>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="label" colspan="1">验收时间</td>
+                    <td class="value" colspan="2">
+                      {{ orderDetail.comment && orderDetail.comment.createTime | filterTime }}
+                    </td>
+                    <td class="label" colspan="1">验收人</td>
+                    <td class="value" colspan="2">
+                      {{ orderDetail.commentInfo && orderDetail.commentInfo.commentUserName | filterStr }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">验收说明</td>
+                    <td class="value" colspan="5">
+                      {{ orderDetail.comment && orderDetail.comment.sign | filterStr }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="label" colspan="1">电子签章</td>
+                    <td class="value" colspan="5">
+                      <img style="width: 200px" v-if="orderDetail.comment" :src="orderDetail.comment.signUrl" alt="" />
+                      <div class="notImg" v-else>暂无图片</div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </el-col>
+          </el-row>
+        </el-main>
+      </el-container>
+    </div>
+  </div>
+</template>
+
+<script>
+import dayjs from 'dayjs'
+import downLoadFile from '@/utils/downLoadFile'
+import ApiRepair from '@/apis/repair'
+import backToLastPage from '@/components/backToLastPage/index'
+
+export default {
+  name: 'orderPreviewDetail',
+  components: { backToLastPage },
+  props: {},
+  data() {
+    return {
+      dayjs,
+      orderDetail: {}, // 订单预览数据
+      pageLoading: false // 页面加载中
+    }
+  },
+  filters: {
+    filterStr(val) {
+      return val ? val : '--'
+    },
+    // 时间
+    filterTime(val) {
+      return val ? dayjs(+val).format('YYYY-MM-DD HH:mm:ss') : '--'
+    }
+  },
+  computed: {
+    backUrl() {
+      return this.$route.query.back || `/repairOrder/repairOrderDetail?orderNo=${this.orderNo}`
+    },
+    orderNo() {
+      return this.$route.query.orderNo
+    }
+  },
+  watch: {},
+  created() {
+    this.getOrderPreview() // 获取订单预览数据
+  },
+  methods: {
+    async downloadFile() {
+      await downLoadFile('/api/drsp_elf/repair/order/preview', `维修-${this.orderNo}.pdf`, 'POST', {
+        orderNo: this.orderNo
+      })
+    },
+    // 获取订单预览数据
+    async getOrderPreview() {
+      try {
+        this.pageLoading = true
+        const res = await ApiRepair.orderPreview({ orderNo: this.orderNo })
+        console.log(res)
+        this.orderDetail = res
+      } catch (error) {
+        error.errMsg && this.$message.error(error.errMsg)
+      } finally {
+        this.pageLoading = false
+      }
+    }
+  }
+}
+</script>
+
+<style scoped lang="scss">
+.pageContent {
+  margin: 20px 20px 10px 20px;
+  // margin: 20px;
+  padding: 20px;
+  background-color: #fff;
+  height: calc(100vh - 56px - 30px);
+  overflow-y: auto;
+  position: relative;
+}
+.orderPreviewDetail {
+  background: transparent !important;
+}
+el-header {
+  background-color: #3a3f51;
+  color: #ffffff;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-content {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.qr-code {
+  width: 80px;
+  height: 80px;
+  margin-right: 20px;
+  position: absolute;
+  left: 16px;
+  // top: 22px;
+}
+.header-title {
+  margin: 0 auto;
+  font-size: 24px;
+  margin-bottom: 50px;
+}
+.header-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: right;
+  margin: 0 auto;
+  width: 80%;
+  position: relative;
+}
+.header-subtitle {
+  font-size: 14px;
+  color: #cccccc;
+  position: absolute;
+  right: 16px;
+  top: 50px;
+}
+.table-container {
+  margin-bottom: 25px;
+  text-align: center;
+}
+.service-table {
+  width: 80%;
+  margin: auto;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.service-table td,
+.service-table th {
+  border: 1px solid #dcdcdc;
+  padding: 10px;
+  text-align: left;
+  word-wrap: break-word;
+}
+.section-title {
+  background-color: #d0cece;
+  font-weight: bold;
+  text-align: center;
+  padding: 10px;
+}
+.label {
+  // width: 7%;
+  // background-color: #f0f0f0;
+  font-weight: bold;
+}
+.value {
+  // width: 35%;
+}
+.inner-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+.inner-table th,
+.inner-table td {
+  border: 1px solid #dcdcdc;
+  padding: 8px;
+  text-align: center;
+}
+.image-container {
+  text-align: center;
+  padding: 10px;
+}
+.image {
+  border: 1px solid #dcdcdc;
+  padding: 5px;
+  max-width: 100%;
+  height: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.repair-info {
+  margin-top: 20px;
+}
+.repair-section {
+  margin-bottom: 20px;
+}
+.repair-title {
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.center-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/deep/ .el-col-20 {
+  width: unset;
+}
+/deep/ .el-rate {
+  // white-space: nowrap;
+}
+.notImg {
+  text-align: center;
+}
+.downloadFile {
+  position: absolute;
+  right: 20px;
+}
+</style>

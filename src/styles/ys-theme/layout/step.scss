@@ -1,0 +1,250 @@
+.ys-step-item-container--describe {
+  height: 75px;
+}
+.ys-step-item-container {
+  .ys-step-item {
+    display: inline-block;
+    .ys-step-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 32px;
+      display: inline-block;
+    }
+    .ys-step-info {
+      font-size: 16px;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      line-height: 22px;
+      display: inline-block;
+      .ys-step-info--describeInfo {
+        font-size: 14px;
+        font-family: PingFangSC-Regular, PingFang SC;
+        font-weight: 400;
+        color: #666;
+        position: absolute;
+        width: 150px;
+        margin-top: 5px;
+        line-height: 22px;
+      }
+    }
+  }
+
+  .ys-step-centerLine {
+    width: 260px;
+    background: #165dff;
+    height: 2px;
+    display: inline-block;
+    margin-top: 15px;
+    vertical-align: top;
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .ys-step-verticalLine {
+    width: 2px;
+    background: #165dff;
+    height: 50px;
+    margin-left: 15px;
+    margin-top: 16px;
+    margin-bottom: 16px;
+  }
+
+  .ys-step-centerLine--disabled {
+    background: #e8e8e8 !important;
+  }
+
+  .ys-step-waiting {
+    .ys-step-circle {
+      border: 1px solid #d3d4d7;
+      color: #999999;
+    }
+    .ys-step-info {
+      color: #999999;
+      margin-left: 5px;
+    }
+    .ys-step-info--describeInfo {
+      color: #999999 !important;
+    }
+  }
+
+  .ys-step-onGoing {
+    .ys-step-circle {
+      border: 1px solid $color-primary;
+      background: $color-primary;
+      color: #ffffff;
+    }
+    .ys-step-info {
+      color: #666666;
+      margin-left: 5px;
+    }
+  }
+
+  .ys-step-error {
+    .ys-step-circle {
+      border: 1px solid $color-error;
+      background: #ffffff;
+      color: $color-error;
+    }
+    .ys-step-info {
+      color: #666666;
+      margin-left: 5px;
+    }
+  }
+
+  .ys-step-finish {
+    .ys-step-circle {
+      border: 1px solid $color-primary;
+      color: $color-primary;
+    }
+    .ys-step-info {
+      color: #666666;
+      margin-left: 5px;
+    }
+  }
+}
+
+.ys-step-item-container--circle {
+  font-size: 0;
+  .ys-step-item {
+    height: 40px;
+    border-radius: 20px;
+    padding: 0 24px 0 8px;
+    line-height: 40px;
+    display: inline-block;
+    .ys-step-circle {
+      margin-top: 7px;
+      width: 24px;
+      border-radius: 50%;
+      height: 24px;
+      font-size: 14px;
+      font-family: PingFangSC-Medium;
+      line-height: 23px;
+      text-align: center;
+      display: inline-block;
+    }
+    .ys-step-info {
+      font-size: 16px;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: rgba(0, 0, 0, 0.9);
+      line-height: 22px;
+      display: inline-block;
+      margin-left: 5px;
+    }
+  }
+  .ys-step-centerLine {
+    width: 112px;
+    height: 1px;
+    background: #d8dfe5;
+    display: inline-block;
+    margin-top: 19px;
+    vertical-align: top;
+  }
+  .ys-step-onGoing {
+    background: #e1ebff;
+    border: 1px solid #98c5ff;
+    .ys-step-circle {
+      background: #165dff;
+      border: 1px solid #1360d5;
+      color: #ffffff;
+    }
+  }
+  .ys-step-finish {
+    background: #f7f9ff;
+    border: 1px solid #98c5ff;
+    .ys-step-circle {
+      background: #22b541;
+      color: #fff;
+    }
+  }
+  .ys-step-waiting {
+    background: #eff3fb;
+    border: 1px solid #eff3fb;
+
+    .ys-step-circle {
+      background: #f8f9fd;
+      border: 1px solid #e0e4ea;
+      color: #868d9b;
+    }
+    .ys-step-info {
+      color: #868d9c;
+    }
+  }
+}
+
+.ys-step-item-container--rect {
+  height: 48px;
+  font-size: 0;
+  .ys-step-item {
+    line-height: 48px;
+    position: relative;
+    display: inline-block;
+    height: 48px; /* 长方形的高度 */
+    background-color: #e8f3ff; /* 长方形的颜色 */
+    padding: 0 30px;
+    text-align: center;
+    width: 200px;
+    position: relative;
+  }
+  .ys-step-item:not(:last-of-type):after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    width: 33.6px; /* 箭头的宽度 */
+    height: 33.6px; /* 箭头的高度 */
+    background-color: #e8f3ff;
+  }
+
+  .ys-step-item:not(:first-of-type) {
+    margin-left: 6px;
+    &::before {
+        content: '';
+        position: absolute;
+        top: 7px;
+        width: 33.6px; /* 箭头的宽度 */
+        height: 33.6px; /* 箭头的高度 */
+        background-color: #fff;
+    }
+  }
+
+  .ys-step-info {
+    display: inline-block;
+    font-size: 14px;
+    font-family: PingFangSC-Medium;
+    color: #1d2129;
+  }
+
+  .ys-step-item:after {
+    z-index: 20;
+    right: -17px; /* 在长方形的右侧位置 */
+    transform: rotate(-135deg); /* 旋转箭头 */
+  }
+
+  .ys-step-item:before {
+    z-index: 10;
+    left: -17px; /* 在长方形的右侧位置 */
+    transform: rotate(-135deg); /* 旋转箭头 */
+  }
+
+  .ys-step-onGoing {
+    background: #165dff;
+    .ys-step-info {
+      color: #ffffff !important;
+    }
+    &:after {
+      background-color: #165dff !important;
+    }
+  }
+
+  .ys-step-waiting {
+    background: #f2f3f5;
+    .ys-step-info {
+      color: #4e5969;
+    }
+    &:after {
+      background-color: #f2f3f5 !important;
+    }
+  }
+}

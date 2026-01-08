@@ -1,0 +1,225 @@
+<!--
+ * @Author: JPF
+ * @Date: 2024-11-21 09:57:10
+ * @LastEditors: JPF 
+ * @LastEditTime: 2024-11-21 10:38:22
+ * @Description: 
+-->
+<template>
+  <el-dialog
+    :close-on-click-modal="false"
+    :visible.sync="visible"
+    width="550px"
+    :title="title"
+    custom-class="contentSettingDialog"
+    append-to-body
+    :before-close="handleClose"
+  >
+    <div>
+      <el-form class="upload-multi" label-width="0">
+        <div>
+          <span class="title1">设备导入模板，</span>
+          <span v-if="showdownBtn" class="title2" @click="downloadTemplate">
+            下载模板
+            <i class="el-icon-download"></i>
+          </span>
+        </div>
+        <el-form-item style="margin-bottom: 0; margin-top: 16px">
+          <el-upload
+            class="upload"
+            action="xxx"
+            accept=".xls, .xlsx"
+            :on-change="handleChange"
+            :on-remove="handleRemove"
+            :auto-upload="false"
+            :multiple="false"
+            :file-list="fileList"
+            drag
+          >
+            <img class="importHead" src="@/assets/imgs/org/orgImport.png" alt="" srcset="" />
+            <div class="el-upload__text">
+              <div class="tip-line-info">将文件拖到此处，或点击上传</div>
+            </div>
+          </el-upload>
+          <div class="tip-line-size">文件大小：不超过20MB 支持xls、xlsx格式文件</div>
+        </el-form-item>
+      </el-form>
+    </div>
+    <span slot="footer" class="dialog-footer">
+      <el-button @click="handleClose" size="small">取消</el-button>
+      <el-button :loading="loading" @click="tapSubmit" :disabled="!this.fileList.length" type="primary" size="small"
+        >确定</el-button
+      >
+    </span>
+  </el-dialog>
+</template>
+
+<script>
+import axios from 'axios'
+
+export default {
+  name: 'UploadDeviceDialog',
+  props: {
+    showdownBtn: { type: Boolean, default: true },
+    visible: {
+      type: Boolean,
+      default: false
+    },
+    title: { type: String, required: true }, // 弹窗标题
+    downloadUrl: { type: String, required: true }, // 下载模板地址
+    uploadUrl: { type: String, required: true }
+  },
+  data() {
+    return {
+      file: null,
+      fileList: [],
+      loading: false,
+      infoLoading: false,
+      requestCheck: false,
+      isCheck: false,
+      isCheckFile: []
+    }
+  },
+  computed: {},
+  methods: {
+    handleClose() {
+      this.$emit('update:visible', false)
+    },
+    beforeUpload(file) {
+      const isXLS = file.raw.type === 'application/vnd.ms-excel'
+      const isXLSX = file.raw.type === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      const maxSize = 20 * 1024 * 1024 // 20MB
+      if (!(isXLS || isXLSX)) {
+        return this.$message.error('只允许上传.xls和.xlsx文件')
+      }
+      if (file.size > maxSize) {
+        return this.$message.error('文件大小不能超过20MB')
+      }
+      return true // 允许上传
+    },
+    //下载模版
+    downloadTemplate() {
+      window.open(this.downloadUrl, '_blank')
+    },
+    handleRemove(file, fileList) {
+      this.fileList = fileList
+      this.isCheck = false
+      this.requestCheck = false
+      this.file = null
+    },
+    handleChange(file, fileList) {
+      if (this.beforeUpload(file)) {
+        this.fileList = this.fileList.length >= 1 ? [fileList[fileList.length - 1]] : fileList
+        this.file = file
+      } else {
+        this.fileList = []
+        this.file = null
+      }
+    },
+    tapSubmit() {
+      //点击提交  验证
+      if (this.fileList.length > 0 || (this.file && this.file.raw)) {
+        this.loading = true
+        let formData = new FormData()
+        formData.append('file', this.file.raw)
+        axios
+          .post(this.uploadUrl, formData, {
+            headers: {
+              'Content-Type': 'multipart/form-data',
+              Token: this.$store.state.user.token || '',
+              'tenant-id': this.$store.state.user.tenantId || 0
+            }
+          })
+          .then((response) => {
+            if (response.data.code != 0 && response.data.code != 200) {
+              this.loading = false
+              if (response.data.msg) {
+                this.$message.error(response.data.msg)
+              } else {
+                this.$message.error('导入失败')
+              }
+              return
+            }
+            this.loading = false
+            this.infoLoading = false
+            this.$message.success('导入成功')
+            this.file = null
+            this.fileList = []
+            this.handleClose()
+            this.$emit('success')
+          })
+          .catch((error) => {
+            this.loading = false
+            console.error('文件上传失败', error)
+            // 处理上传失败的逻辑
+            this.$message.error(error.msg || '文件上传失败')
+          })
+      } else {
+        this.$message.info('请选择需要上传的文件')
+      }
+    }
+  }
+}
+</script>
+
+<style scoped lang="scss">
+.title1 {
+  font-size: 14px;
+  color: rgba(37, 48, 68, 0.52);
+  line-height: 20px;
+}
+
+.title2 {
+  font-size: 14px;
+  color: #317dff;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.tip-line {
+  line-height: 30px;
+}
+
+.uploadImg {
+  width: 56px;
+  height: 52px;
+  margin-top: 20px;
+  vertical-align: top;
+}
+
+.tip-line-info {
+  font-size: 14px;
+  font-family: PingFangSC-Bold;
+  color: #354052;
+  line-height: 20px;
+  margin-top: 12px;
+}
+
+.check-box {
+  margin-left: 100px;
+
+  .tip {
+    font-family: PingFangSC-Bold;
+    margin-bottom: 10px;
+  }
+}
+
+/deep/ .el-upload-dragger {
+  height: 172px;
+  width: 500px;
+}
+
+.tip-line-size {
+  font-size: 12px;
+  color: #919191;
+  line-height: 17px;
+  padding: 10px 0;
+  margin-top: 0;
+}
+.upload-multi {
+}
+.importHead {
+  width: 123px;
+  margin-top: 24px;
+}
+</style>

@@ -1,0 +1,434 @@
+@import './mixin.scss';
+@import './transition.scss';
+@import './element-ui.scss';
+@import './contentSetting.scss';
+@import './fixedDrsp.scss';
+@import './common-class';
+
+body {
+  height: 100%;
+  -moz-osx-font-smoothing: grayscale;
+  //-webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-family: 'Roboto', sans-serif, Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial;
+}
+
+label {
+  font-weight: 700;
+}
+
+html {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+ul {
+  padding-left: 0;
+
+  li {
+    list-style: none;
+  }
+}
+
+#jzydRoot {
+  height: 100%;
+}
+
+@font-face {
+  font-family: font_c;
+  src: url('https://imyxg.oss-cn-hangzhou.aliyuncs.com/fonts/font_C.ttf');
+}
+
+@font-face {
+  font-family: font_n;
+  src: url('https://imyxg.oss-cn-hangzhou.aliyuncs.com/fonts/font_N.ttf');
+}
+
+@font-face {
+  font-family: PingFangSC-Regular;
+  src: url('../assets/font/PingFang-Regular.ttf');
+}
+
+@font-face {
+  font-family: PingFangSC-Medium;
+  src: url('../assets/font/PingFang-Medium.ttf');
+}
+
+@font-face {
+  font-family: PingFangSC-Bold;
+  src: url('../assets/font/PingFang-Bold.ttf');
+}
+
+body {
+  //font-size: 80px;
+  font-size: 14px;
+}
+
+.image-box-cover {
+  overflow: hidden;
+
+  > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.image-box {
+  //overflow: hidden;
+  > img {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.dashboard-container {
+  position: relative;
+  padding: 0.39rem 0.25rem 0.28rem;
+  //height: 100%;
+  //width: 100%;
+}
+
+.align-right {
+  text-align: right;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+* {
+  //滚动条的宽度
+  &:hover::-webkit-scrollbar-thumb {
+    background-color: #063b5a27;
+  }
+
+  &::-webkit-scrollbar {
+    width: 8px !important;
+    height: 8px !important;
+    border-width: 0 !important;
+  }
+
+  //滚动条的滑块
+  &::-webkit-scrollbar-thumb {
+    background-color: #fff0;
+    border-radius: 3px;
+  }
+}
+
+*:focus {
+  outline: none;
+}
+
+a,
+a:focus,
+a:hover {
+  cursor: pointer;
+  color: inherit;
+  outline: none;
+  text-decoration: none;
+}
+
+div:focus {
+  outline: none;
+}
+
+a:focus,
+a:active {
+  outline: none;
+}
+
+.red-text {
+  color: #ff4a4e;
+}
+
+.green-text {
+  color: #008e36;
+}
+
+a,
+a:focus,
+a:hover {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+
+.clearfix {
+  &:after {
+    visibility: hidden;
+    display: block;
+    font-size: 0;
+    content: ' ';
+    clear: both;
+    height: 0;
+  }
+}
+
+//main-container全局样式
+.app-main {
+  min-height: 100%;
+}
+
+.app-container {
+  padding: 20px;
+}
+
+.componentBack {
+  //background: #ffffff;
+  box-sizing: border-box;
+  padding: 20px;
+}
+
+.bottomPagination {
+  background: #ffffff;
+  width: 100%;
+  overflow: hidden;
+  margin: 20px 0px 0 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.importBox {
+  position: relative;
+}
+
+.importBox input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 45px;
+  width: 100px;
+}
+
+.drawer-box .el-drawer__body {
+  display: flex;
+  overflow-y: scroll;
+  width: 100%;
+  padding-right: 0;
+
+  .el-divider {
+    position: relative;
+    margin: 0 0;
+    left: -30px;
+    right: -30px;
+    //width: 120%;
+    background-color: #ededed;
+  }
+}
+
+.drawer-box .el-drawer__header {
+  font-weight: bold;
+  padding-bottom: 16px;
+  border: 1px solid #ededed;
+  margin-bottom: 20px;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+.text-btn-danger {
+  color: #f56c6c;
+
+  &:hover,
+  &:focus {
+    color: #f56c6c;
+    opacity: 0.9;
+  }
+
+  &:active {
+    color: #f56c6c;
+    opacity: 0.7;
+  }
+}
+
+.text-btn-warning {
+  color: #e6a23c;
+
+  &:hover,
+  &:focus {
+    color: #e6a23c;
+    opacity: 0.9;
+  }
+
+  &:active {
+    color: #e6a23c;
+    opacity: 0.7;
+  }
+}
+
+.text-overflow {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.amap-sug-result {
+  z-index: 3001;
+}
+
+input:-webkit-autofill {
+  box-shadow: 0 0 0 1000px white inset !important;
+}
+
+.dash-select-drop.el-popper {
+  background-color: rgba(#061418, 0.9);
+  border-color: #11353e;
+  color: #fff;
+
+  .popper__arrow::after {
+    border-color: rgba(#061418, 0.9) !important;
+  }
+
+  .el-select-dropdown__item {
+    color: #fff;
+
+    &:hover,
+    &.selected,
+    &.hover {
+      //background-color: rgba(0,240,242,.6);
+      background-color: initial;
+      color: #00fdff;
+    }
+  }
+}
+
+button:not(.noThrottle) {
+  animation: throttle 0.25s step-end forwards;
+  opacity: unset;
+}
+
+button:not(.noThrottle):active {
+  animation: none;
+}
+
+@keyframes throttle {
+  from {
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  to {
+    opacity: 1;
+    pointer-events: all;
+  }
+}
+
+.el-table th.el-table__cell.is-leaf {
+  background-color: #f6f7fa !important;
+}
+
+.el-table .el-table__cell {
+  height: 52px;
+  padding: 0;
+  font-size: 14px;
+  font-family: PingFangSC-Medium;
+  color: rgba(0, 0, 0, 0.9);
+  line-height: 20px;
+}
+
+.el-table tbody tr:hover > td {
+  background: rgba(245, 247, 250, 1);
+}
+
+.el-table__body tr.current-row > td.el-table__cell {
+  background-color: #eaf2ff !important;
+}
+
+.el-table th.el-table__cell > .cell {
+  font-size: 14px;
+  font-family: PingFangSC-Medium;
+  color: #333333;
+  line-height: 22px;
+}
+
+.el-table td.el-table__cell > .cell,
+.el-table th.el-table__cell > .cell {
+  padding-left: 20px;
+}
+
+.el-table td:first-child .cell,
+.el-table th:first-child .cell {
+  padding-left: 20px;
+}
+
+.el-table--border .el-table__cell:first-child .cell {
+  padding-left: 20px;
+}
+
+.el-table .sort-caret {
+  border: solid 4px transparent;
+}
+
+.el-table .caret-wrapper {
+  height: 22px;
+}
+
+.el-table .sort-caret.ascending {
+  top: 1px;
+}
+
+.el-table .sort-caret.descending {
+  bottom: 2px;
+}
+
+.el-table th.el-table__cell.is-leaf {
+  background-color: #f6f7fa !important;
+}
+
+.el-table .el-table__cell {
+  height: 52px;
+  padding: 0;
+  font-size: 14px;
+  font-family: PingFangSC-Medium;
+  color: rgba(0, 0, 0, 0.9);
+  line-height: 20px;
+}
+
+.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+  background-color: #f0f7ff;
+  color: #317dff;
+  font-size: 14px;
+  font-family: PingFangSC-Medium;
+  border-radius: 4px;
+}
+
+.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content .item-label {
+  color: #317dff;
+}
+
+div {
+  &:hover::-webkit-scrollbar-thumb {
+    background-color: #959595; /* 鼠标悬停时的滚动条滑块背景色 */
+  }
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+  }
+
+  /* 定义滚动槽的样式 */
+  &::-webkit-scrollbar-track {
+    background-color: #cccccc; /* 设置滚动槽的背景色 */
+    border-radius: 4px;
+  }
+
+  /* 定义滚动条滑块的样式 */
+  &::-webkit-scrollbar-thumb {
+    background-color: #959595; /* 设置滚动条滑块的背景色 */
+    border-radius: 6px; /* 设置滚动条滑块的圆角 */
+  }
+
+  /* 鼠标悬停在滚动条上时的样式 */
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: #5a606f; /* 设置悬停时的滚动条滑块背景色 */
+  }
+}

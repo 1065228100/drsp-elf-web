@@ -1,0 +1,59 @@
+.el-button--medium,
+.el-button:not(.el-button--small):not(.el-button--mini):not(.el-button--text) {
+  span {
+    height: 32px;
+    line-height: 31.5px;
+  }
+  height: 32px;
+  line-height: 31.5px;
+}
+.el-button--small {
+  height: 28px;
+  line-height: 27.5px;
+}
+.el-button--mini {
+  height: 24px;
+  line-height: 23px;
+}
+.el-button--primary.is-plain {
+  background: #fff;
+}
+.el-button--default {
+  color: #595959;
+}
+.el-button:not(.el-button--text) {
+  border-radius: 2px;
+  padding: 0 15px;
+  .el-icon--right {
+    margin-left: 8px;
+  }
+}
+.el-button {
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  span {
+    font-size: 14px;
+  }
+}
+.el-button--text {
+  height: 28px;
+  padding: 0;
+}
+.el-button [class*='el-icon-'] + span {
+  margin-left: 8px;
+}
+.el-button + .el-button,
+.el-button + .el-dropdown {
+  margin-left: 8px;
+}
+.ys-btnContanier {
+  padding: 16px 40px;
+  text-align: right;
+  background: #ffffff;
+  font-size: 0;
+}
+
+.el-button--danger {
+  background: #FF3D4B;
+}

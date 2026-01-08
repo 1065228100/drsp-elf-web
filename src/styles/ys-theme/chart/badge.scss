@@ -1,0 +1,148 @@
+.ys-badge {
+  width: 8px;
+  height: 8px;
+  background: #ff4d4f;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+}
+
+.ys-badge--number {
+  height: 16px;
+  background: #ff4d4f;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  font-size: 10px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  color: #ffffff;
+  line-height: 15px;
+  display: inline-block;
+  padding: 0 4px;
+}
+
+.ys-badge--number-large {
+  height: 20px;
+  background: #ff4d4f;
+  border: 1px solid #ffffff;
+  border-radius: 10px;
+  font-size: 10px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  color: #ffffff;
+  line-height: 19px;
+  display: inline-block;
+  padding: 0 6px;
+}
+
+.ys-badge--rightTop {
+  position: absolute;
+  left: calc(100% - 9px);
+  top: -7px;
+}
+
+.ys-badge--rightTop-large {
+  position: absolute;
+  left: calc(100% - 12px);
+  top: -10px;
+}
+
+.ys-badge-status {
+  font-size: 0px;
+  .ys-dot {
+    width: 8px;
+    height: 8px;
+    border: 2px solid #000;
+    display: inline-block;
+    border-radius: 50%;
+    vertical-align: top;
+    margin-top: 6px;
+  }
+  .ys-dot-success {
+    background: #00d700;
+    border-color: #dbf8d6;
+  }
+  .ys-dot-onGoing {
+    background: #00a2ff;
+    border-color: #d0eeff;
+  }
+  .ys-dot-fail {
+    background: #ff3723;
+    border-color: #ffddd9;
+  }
+  .ys-dot-error {
+    background: #ffd000;
+    border-color: #fff6d9;
+  }
+  .ys-dot-waiting {
+    background: #cccccc;
+    border-color: #fafafa;
+  }
+  .ys-badge-status-word {
+    margin-left: 6px;
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #999999;
+    line-height: 20px;
+    display: inline-block;
+  }
+  .ys-dot-exp-Success {
+    background: #00b42a;
+    border-color: #00b42a;
+  }
+  .ys-dot-exp-Error {
+    background: #f53f3f;
+    border-color: #f53f3f;
+  }
+  .ys-dot-exp-Default {
+    background: #c9cdd4;
+    border-color: #c9cdd4;
+  }
+  .ys-dot-exp-Processing {
+    background: #165dff;
+    border-color: #165dff;
+  }
+  .ys-dot-exp-Warning {
+    background: #ff7d00;
+    border-color: #ff7d00;
+  }
+  .ys-dot-exp-red {
+    background: #f53f3f;
+    border-color: #f53f3f;
+  }
+  .ys-dot-exp-yellow {
+    background: #fadc19;
+    border-color: #fadc19;
+  }
+  .ys-dot-exp-orange {
+    background: #f77234;
+    border-color: #f77234;
+  }
+  .ys-dot-exp-cyan {
+    background: #14c9c9;
+    border-color: #14c9c9;
+  }
+  .ys-dot-exp-green {
+    background: #00b42a;
+    border-color: #00b42a;
+  }
+  .ys-dot-exp-dusk {
+    background: #cc9213;
+    border-color: #cc9213;
+  }
+  .ys-dot-exp-orange2 {
+    background: #ff9a2e;
+    border-color: #ff9a2e;
+  }
+}
+
+.ys-badge-hot {
+  height: 22px;
+  font-size: 12px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  color: #ffffff;
+  line-height: 20px;
+  background: #f53f3f;
+  border: 2px solid #ffffff;
+  text-align: center;
+  display: inline-block;
+  padding: 0 6px;
+}

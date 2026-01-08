@@ -1,0 +1,112 @@
+.ys-head-container--borderLeft {
+  border-left: 5px solid #f9af41 !important;
+}
+
+.ys-head-container {
+  background: #ffffff;
+  background: #ffffff;
+  box-shadow: 0px 0px 11px 0px rgba(100, 110, 144, 0.06);
+  border-radius: 2px;
+  border: 1px solid rgba(151, 151, 151, 0.24);
+
+  .ys-head-title--borderBottom {
+    border-bottom: 1px solid #e4ebf1;
+    padding-bottom: 20px;
+  }
+
+  .ys-head-title {
+    margin: 20px 30px;
+
+    .ys-head-btnContanier {
+      display: inline;
+      float: right;
+    }
+
+    .ys-head-title-name {
+      font-size: 18px;
+      font-family: PingFangSC-Medium;
+      color: #354052;
+      line-height: 25px;
+      display: inline-block;
+      /* 使其成为块级元素 */
+    }
+
+    .ys-head-title-name--img {
+      img {
+        width: 54px;
+        height: 54px;
+      }
+
+      .ys-head-title-name--title {
+        vertical-align: top;
+        display: inline-block;
+        margin-top: 14px;
+        margin-left: 5px;
+      }
+    }
+
+    .ys-head-status {
+      height: 22px;
+      background: #f6ffec;
+      border-radius: 10px;
+      font-size: 12px;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #52c41a;
+      line-height: 21px;
+      display: inline-block;
+      padding: 0 10px;
+      vertical-align: top;
+      margin-left: 8px;
+      margin-top: 1px;
+
+      &:before {
+        content: '';
+        /* 必须有content属性，即使它是空的 */
+        display: inline-block;
+        /* 使其成为块级元素 */
+        width: 6px;
+        /* 圆点的宽度 */
+        height: 6px;
+        /* 圆点的高度 */
+        background-color: #52c41a;
+        /* 圆点的颜色 */
+        border-radius: 50%;
+        /* 使其变成圆形 */
+        vertical-align: middle;
+        margin-right: 5px;
+      }
+    }
+  }
+
+  .ys-item-boxes {
+    width: 1120px;
+    padding-left: 30px;
+    padding-bottom: 4px;
+    font-size: 0;
+
+    .ys-item {
+      width: 33.33%;
+      display: inline-block;
+      margin-bottom: 16px;
+
+      .ys-item-key {
+        font-size: 14px;
+        font-family: PingFangSC-Regular, PingFang SC;
+        font-weight: 400;
+        color: #7f8ea4;
+        line-height: 20px;
+        width: 100px;
+        display: inline-block;
+      }
+
+      .ys-item-value {
+        font-size: 14px;
+        font-family: PingFangSC-Regular, PingFang SC;
+        font-weight: 400;
+        color: #354052;
+        line-height: 20px;
+      }
+    }
+  }
+}

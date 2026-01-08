@@ -1,0 +1,129 @@
+.ys-nav-straight {
+  height: 52px;
+  .ys-nav-logo-wrap {
+    padding: 13px 24px;
+    font-size: 0;
+    float: left;
+    .ys-nav-logo-img {
+      width: 26px;
+      height: 26px;
+    }
+    .ys-nav-logo-text {
+      font-size: 17px;
+      font-family: HuXiaoBo, HuXiaoBo;
+      font-weight: normal;
+      line-height: 26px;
+      vertical-align: top;
+      margin-left: 8px;
+    }
+  }
+  .ys-nav-user {
+    float: right;
+    margin-right: 24px;
+    .ys-avatar-wrapper {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      margin-top: 14px;
+      position: relative;
+      line-height: initial;
+      .ys-nav-user-name {
+        font-size: 14px;
+        font-family: PingFangSC-Regular, PingFang SC;
+        font-weight: 400;
+      }
+    }
+  }
+}
+
+.ys-nav-straight--dark {
+  background: #151e33;
+  color: #fefefe !important;
+  .el-dropdown {
+    color: #fefefe !important;
+  }
+}
+
+.ys-nav-straight--light {
+  background: #fff;
+  color: rgba(37, 48, 68, 0.84);
+  border: 1px solid rgba(151, 151, 151, 0.26);
+  box-sizing: border-box;
+}
+
+.ys-nav-user-divider {
+  position: relative;
+  display: inline-block;
+  height: 18px;
+}
+.ys-nav-logout {
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  position: relative;
+  cursor: pointer;
+}
+
+.ys-sidebar {
+  width: 180px;
+  .sidebar-menu {
+    padding: 16px 0;
+  }
+
+  .svg-icon {
+    vertical-align: top !important;
+    margin-top: 1px;
+  }
+
+  .el-submenu__icon-arrow {
+    top: 20px;
+  }
+
+  .el-submenu [class^='el-icon-'] {
+    margin-right: 0;
+    width: 16px;
+  }
+  .el-menu-item [class^='el-icon-'] {
+    margin-right: 0;
+    width: 16px;
+  }
+
+  .el-menu-item.is-active {
+    background: #1D2531 !important;
+  }
+
+  .el-menu--inline {
+    .el-menu-item {
+      padding-left: 53px !important;
+    }
+  }
+
+  .el-menu-item {
+    height: 40px;
+    line-height: 40px;
+    span {
+      margin-left: 12px;
+    }
+    min-width: unset !important;
+  }
+
+  .el-submenu__title {
+    line-height: 40px;
+    height: 40px;
+    padding-left: 20px !important;
+    span {
+      font-size: 14px;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      line-height: 40px;
+      margin-left: 12px;
+    }
+  }
+  .submenu-title-noDropdown {
+    padding-left: 8px !important;
+    position: relative;
+    .el-tooltip {
+      padding: 0 8px !important;
+    }
+  }
+}

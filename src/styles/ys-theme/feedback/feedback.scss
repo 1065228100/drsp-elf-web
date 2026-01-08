@@ -1,0 +1,168 @@
+.ys-feedback {
+  width: 970px;
+  height: 32px;
+  line-height: 31px;
+  border-radius: 4px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: #080808;
+  .ys-rules-icon {
+    margin-top: 7px;
+  }
+  .ys-feedback-major--normal {
+    font-family: PingFangSC-Medium;
+  }
+  span {
+    vertical-align: top;
+  }
+  .ys-alert-close {
+    vertical-align: top;
+    float: right;
+    margin-top: 9px;
+    cursor: pointer;
+  }
+  .ys-feedback-link {
+    cursor: pointer;
+  }
+}
+
+.ys-feedback--normal {
+  background: #d5e2ff;
+  border: 1px solid #165dff;
+  .ys-feedback-major {
+    color: #165dff;
+  }
+}
+
+.ys-feedback--warning {
+  background: #fff4dc;
+  border: 1px solid #ffbb54;
+  .ys-feedback-major {
+    color: #ffbb54;
+  }
+}
+
+.ys-feedback--question {
+  background: #ffead6;
+  border: 1px solid #ff7d00;
+  .ys-feedback-major {
+    color: #ff7d00;
+  }
+}
+
+.ys-feedback--success {
+  background: #e8fff7;
+  border: 1px solid #00b42a;
+  .ys-feedback-major {
+    color: #00b42a;
+  }
+}
+
+.ys-feedback--error {
+  background: #f6e2e4;
+  border: 1px solid #f53f3f;
+  .ys-feedback-major {
+    color: #f53f3f;
+  }
+}
+
+.ys-message-special {
+  height: 40px;
+  line-height: 40px;
+  background: #165dff;
+  box-shadow: 0px 0px 8px 0px rgba(22, 93, 255, 0.3);
+
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: #ffffff;
+  border-radius: 3px;
+  display: inline-block;
+  padding: 0 45px;
+}
+
+.ys-feedback-result {
+  text-align: center;
+  .ys-feedback-result-icon {
+    border-radius: 50%;
+  }
+}
+
+.ys-feedback-result-large {
+  .ys-feedback-result-icon {
+    margin: 0 auto;
+    width: 60px;
+    height: 60px;
+    line-height: 59px;
+    text-align: center;
+    .ys-feedback-icon {
+      font-size: 40px;
+      color: #fff;
+      vertical-align: middle;
+    }
+  }
+
+  &.ys-feedback-success {
+    .ys-feedback-result-icon {
+      background: #05aa72;
+    }
+  }
+
+  &.ys-feedback-error {
+    .ys-feedback-result-icon {
+      background: #e34d59;
+    }
+  }
+
+  .ys-feedback-result-info {
+    font-size: 20px;
+    font-family: PingFangSC-Medium;
+    color: #333333;
+    line-height: 28px;
+    margin-top: 12px;
+  }
+}
+
+.ys-feedback-result-middle {
+  .ys-feedback-result-icon {
+    margin: 0 auto;
+    width: 48px;
+    height: 48px;
+    line-height: 48px;
+    text-align: center;
+    .ys-feedback-icon {
+      font-size: 30px;
+      color: #fff;
+      vertical-align: middle;
+    }
+  }
+
+  &.ys-feedback-success {
+    .ys-feedback-result-icon {
+      background: #bfebdc;
+    }
+    .ys-feedback-icon {
+      color: #05aa72;
+    }
+  }
+
+  &.ys-feedback-error {
+    .ys-feedback-result-icon {
+      background: #fac3c7;
+    }
+    .ys-feedback-icon {
+      color: #e34d59;
+    }
+  }
+
+  .ys-feedback-result-info {
+    font-size: 16px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #333333;
+    line-height: 22px;
+    margin-top: 18px;
+  }
+}

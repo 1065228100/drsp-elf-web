@@ -1,0 +1,65 @@
+.el-menu {
+  border-right: none;
+}
+
+.flow-hide-x .el-scrollbar__wrap {
+  overflow-x: hidden;
+  margin-bottom: 0 !important;
+}
+
+.el-scrollbar__thumb {
+  display: none;
+}
+
+/* .el-icon-close {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  text-align: center;
+} */
+
+.el-icon-close:before {
+  display: inline-block;
+}
+
+.el-header {
+  padding: 0;
+}
+
+.el-menu--collapse .el-submenu>.el-submenu__title span,
+.el-menu--collapse .el-submenu>.el-submenu__title .el-submenu__icon-arrow {
+  height: 0 !important;
+  width: 0 !important;
+  overflow: hidden;
+  visibility: hidden !important;
+  display: inline-block !important;
+}
+
+.el-menu-vertical-demo:not(.el-menu--collapse) {
+  width: 200px;
+  min-height: 400px;
+}
+
+.el-menu .el-submenu .el-submenu__title {
+  /*二级菜单有个小bug 改一下*/
+  background-color: inherit !important;
+}
+
+.el-tag+.el-tag {
+  margin-right: 10px;
+}
+
+.el-col-24 .full-pick {
+  width: 100%;
+}
+
+.el-button--danger.is-plain:focus,
+.el-button--danger.is-plain:hover {
+  background-color: #fef0f0;
+  color: #f56c6c;
+}
+
+.el-button--danger.is-plain:active {
+  background-color: #fee0e0;
+  /*color: #f53c3c;*/
+}

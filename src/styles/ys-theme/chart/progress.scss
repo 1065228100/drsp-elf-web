@@ -1,0 +1,280 @@
+.ys-process-circle-container {
+  height: 80px;
+  width: 80px;
+  position: relative;
+  text-align: center;
+  .ys-process-circle-icon {
+    font-size: 24px;
+    position: absolute;
+    left: calc(50% - 12px);
+    top: calc(50% - 12px);
+    width: 24px !important;
+    height: 24px !important;
+  }
+  .ys-process-circle-icon-error {
+    color: #e34d59;
+  }
+  .ys-process-circle-icon-important {
+    color: #ec4b35;
+  }
+  .ys-process-circle-percent-center {
+    font-size: 18px;
+    position: absolute;
+    left: 0;
+    top: calc(50% - 9px);
+    width: 100%;
+    height: 18px !important;
+    font-size: 16px;
+    font-family: HelveticaNeue;
+    color: #273948;
+    line-height: 18px;
+  }
+  .ys-process-circle-info-top {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: calc(50% - 17px);
+    font-size: 12px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: rgba(39, 57, 72, 0.6);
+    line-height: 17px;
+  }
+  .ys-process-circle-percent-bottom {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: calc(50% + 2px);
+    font-size: 16px;
+    font-family: HelveticaNeue;
+    color: #ffa000;
+    line-height: 18px;
+  }
+  .ys-process-circle-icon-success {
+    color: #5dd333;
+  }
+}
+
+.ys-process-circle-container-small {
+  height: 40px;
+  width: 40px;
+  position: relative;
+  text-align: center;
+  .ys-process-circle-icon {
+    font-size: 12px;
+    position: absolute;
+    left: calc(50% - 6px);
+    top: calc(50% - 6px);
+    width: 12px !important;
+    height: 12px !important;
+  }
+  .ys-process-circle-icon-error {
+    color: #e34d59;
+  }
+  .ys-process-circle-icon-important {
+    color: #ec4b35;
+  }
+  .ys-process-circle-percent-center {
+    font-size: 12px;
+    position: absolute;
+    left: 0;
+    top: calc(50% - 6px);
+    width: 100%;
+    height: 12px !important;
+    font-size: 12px;
+    font-family: HelveticaNeue;
+    color: #273948;
+    line-height: 12px;
+  }
+  .ys-process-circle-info-top {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: calc(50% - 17px);
+    font-size: 12px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: rgba(39, 57, 72, 0.6);
+    line-height: 17px;
+  }
+  .ys-process-circle-percent-bottom {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: calc(50% + 2px);
+    font-size: 16px;
+    font-family: HelveticaNeue;
+    color: #ffa000;
+    line-height: 18px;
+  }
+  .ys-process-circle-icon-success {
+    color: #5dd333;
+  }
+}
+
+.ys-modal-process-barContainer--large {
+  &.ys-modal-process-waiting {
+    .el-progress-bar__inner {
+      background: #c9cdd4;
+    }
+    .el-progress-bar {
+      padding-right: 75px;
+      margin-right: -75px;
+    }
+    .el-progress__text {
+      font-size: 14px !important;
+      font-weight: 400;
+      color: #86909c !important;
+      line-height: 22px;
+    }
+  }
+  &.ys-modal-process-exception {
+    .el-progress-bar__inner {
+      background: #f53f3f;
+    }
+  }
+  &.ys-modal-process-success {
+    .el-progress-bar__inner {
+      background: #00b42a;
+    }
+  }
+  .ys-modal-process-barContainer-info {
+    font-size: 16px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #333333;
+    line-height: 22px;
+  }
+  .el-progress.is-exception .el-progress-bar__inner {
+    background-color: #ec4b35;
+  }
+  .el-progress.is-success .el-progress-bar__inner {
+    background-color: #5dd333;
+  }
+  .el-progress.is-warning .el-progress-bar__inner {
+    color: #ffbb54;
+  }
+  .el-icon-circle-close {
+    color: #ec4b35;
+    &:before {
+      content: '\e79d' !important;
+    }
+  }
+  .el-icon-circle-check {
+    color: #5dd333;
+    &:before {
+      content: '\e79c' !important;
+    }
+  }
+  .el-icon-warning {
+    color: #ffbb54;
+  }
+  .el-progress-bar__outer {
+    background: #f0f2f5 !important;
+    height: 8px !important;
+  }
+  .ys-modal-process-barContainer-info {
+    font-size: 16px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #333333;
+    line-height: 22px;
+  }
+}
+
+.ys-modal-process-barContainer--mini {
+  .ys-modal-process-barContainer-info {
+    font-size: 16px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #333333;
+    line-height: 22px;
+  }
+  .el-progress.is-exception .el-progress-bar__inner {
+    background-color: #ec4b35;
+  }
+  .el-progress.is-success .el-progress-bar__inner {
+    background-color: #5dd333;
+  }
+  .el-progress.is-warning .el-progress-bar__inner {
+    color: #ffbb54;
+  }
+  .el-icon-circle-close {
+    color: #ec4b35;
+    &:before {
+      content: '\e79d' !important;
+    }
+  }
+  .el-icon-circle-check {
+    color: #5dd333;
+    &:before {
+      content: '\e79c' !important;
+    }
+  }
+  .el-icon-warning {
+    color: #ffbb54;
+  }
+  .el-progress-bar__outer {
+    background: #f0f2f5 !important;
+    height: 4px !important;
+  }
+  .ys-modal-process-barContainer-info {
+    font-size: 16px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #333333;
+    line-height: 22px;
+  }
+}
+
+.ys-file-container {
+  width: 424px;
+  height: 64px;
+  background: #f8fafb;
+  border-radius: 4px;
+  .ys-file-container-imgBox,
+  .ys-file-container-progress,
+  .ys-file-container-closeBox {
+    display: inline-block;
+  }
+  .ys-file-container-imgBox {
+    margin-left: 8px;
+    .ys-file-container-img {
+      width: 44px;
+      height: 44px;
+      margin-top: 10px;
+    }
+  }
+  .ys-file-container-progress {
+    width: 300px;
+    font-size: 14px;
+    vertical-align: top;
+    padding-top: 10px;
+    margin-left: 5px;
+    .ys-file-container-fileName {
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #595959;
+      line-height: 20px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ys-file-container-complete {
+      font-size: 12px;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #999999;
+      line-height: 17px;
+    }
+  }
+  .ys-file-container-closeBox {
+    float: right;
+    .ys-file-container-img {
+      cursor: pointer;
+      width: 20px;
+      height: 20px;
+      margin: 22px 16px;
+    }
+  }
+}

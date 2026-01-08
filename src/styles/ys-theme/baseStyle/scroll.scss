@@ -1,0 +1,43 @@
+
+.ys-scroll {
+  overflow: auto;
+}
+.ys-scroll,div {
+  &:hover::-webkit-scrollbar-thumb {
+    background-color: #959595; /* 鼠标悬停时的滚动条滑块背景色 */
+  }
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+  }
+
+  /* 定义滚动槽的样式 */
+  &::-webkit-scrollbar-track {
+    background-color: #cccccc; /* 设置滚动槽的背景色 */
+    border-radius: 4px;
+  }
+
+  /* 定义滚动条滑块的样式 */
+  &::-webkit-scrollbar-thumb {
+    background-color: #959595; /* 设置滚动条滑块的背景色 */
+    border-radius: 6px; /* 设置滚动条滑块的圆角 */
+  }
+
+  /* 鼠标悬停在滚动条上时的样式 */
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: #5a606f; /* 设置悬停时的滚动条滑块背景色 */
+  }
+}
+
+.ys-scroll--modal {
+  &::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  /* 定义滚动槽的样式 */
+  &::-webkit-scrollbar-track {
+    border-radius: 2px;
+  }
+}

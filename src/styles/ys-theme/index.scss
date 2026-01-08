@@ -1,0 +1,10 @@
+$color-primary: #317DFF;
+$color-normal: #000000;
+$color-error: #E34D59;
+$color-warning: #ED7B2F;
+$color-success: #00A870;
+@import './baseStyle/index.scss';
+@import './baseInfo/index.scss';
+@import './layout/index.scss';
+@import './feedback/index.scss';
+@import './chart/index.scss';

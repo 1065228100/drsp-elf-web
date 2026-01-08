@@ -1,0 +1,378 @@
+.el-input__inner {
+  border-color: #d9d9d9;
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.65);
+  padding: 0 12px;
+
+  &::placeholder {
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #bfbfbf;
+  }
+}
+
+.el-input__icon {
+  color: #8c8c8c;
+}
+
+.el-input--mini {
+  height: 24px;
+  line-height: 24px;
+
+  .el-input__icon {
+    height: 24px;
+    line-height: 24px;
+  }
+
+  .el-input__inner {
+    height: 24px;
+    line-height: 24px;
+    font-size: 12px !important;
+
+    &::placeholder {
+      font-size: 12px !important;
+    }
+  }
+}
+
+.ys-input--hasUnit {
+  .ys-input--unit {
+    margin-left: 8px;
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #595959;
+    line-height: 20px;
+  }
+}
+
+.el-input.is-disabled .el-input__inner {
+  background: #f5f5f5;
+  border-radius: 2px;
+  border: 1px solid #d9d9d9;
+  color: #b3b9c1;
+
+  &::placeholder {
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #b8b8b8;
+  }
+}
+
+.el-form-item.is-error {
+  .el-input__inner {
+    border: 1px solid #f52f3e;
+  }
+
+  .el-form-item__error {
+    font-size: 12px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #f52f3e;
+  }
+}
+
+.el-select {
+  .el-tag {
+    height: 24px;
+    border-radius: 2px;
+    padding: 0 12px;
+  }
+
+  .el-select__tags-text {
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.65);
+    line-height: 20px;
+  }
+}
+
+.el-select .el-tag__close.el-icon-close {
+  background-color: rgba(0, 0, 0, 0);
+  font-size: 17px;
+  margin-left: 4px;
+  margin-left: 0;
+}
+
+.el-input-number.is-controls-right .el-input__inner {
+  text-align: left;
+}
+
+.el-input-number.is-controls-right[class*='small'] [class*='decrease'],
+.el-input-number.is-controls-right[class*='small'] [class*='increase'] {
+  width: 16px;
+  background: #fff;
+  border-color: #f4f4f4;
+}
+
+.el-input-number.is-controls-right {
+
+  .el-input-number__decrease,
+  .el-input-number__increase {
+    display: none;
+  }
+
+  &:focus,
+  &:hover,
+  &:active {
+
+    .el-input-number__decrease,
+    .el-input-number__increase {
+      display: unset;
+    }
+  }
+}
+
+.el-input-number--small .el-input-number__decrease,
+.el-input-number--small .el-input-number__increase {
+  background-color: #fff;
+}
+
+.ys-number-range {
+  font-size: 0;
+  line-height: 0;
+  border-radius: 2px;
+  border: 1px solid #e8e8e8;
+  display: inline-block;
+
+  .el-input__inner {
+    text-align: center !important;
+
+    &:not(:focus) {
+      border: none;
+    }
+  }
+
+  .ys-number-range-saperator {
+    display: inline-block;
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #bfbfbf;
+    width: 20px;
+    text-align: center;
+    line-height: 32px;
+    background: #fff;
+  }
+}
+
+.ys-number-range--disabled {
+  .ys-number-range-saperator {
+    background: #f5f5f5 !important;
+  }
+}
+
+.el-input-group__prepend {
+  width: 100px;
+  background: #fff;
+}
+
+.el-input-group__append {
+  color: #909399;
+  padding: 0;
+  width: 32px;
+  background: #fff;
+  text-align: center;
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: #595959;
+}
+
+.el-range-editor {
+  overflow: hidden;
+  padding-left: 5px !important;
+  padding-right: 5px !important;
+
+  .el-range-input {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    width: 42%;
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC, Microsoft YaHei;
+    font-weight: 400;
+    color: #333;
+
+    &::placeholder {
+      font-size: 14px;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #bfbfbf;
+    }
+  }
+
+  .el-range__icon {
+    display: none;
+  }
+
+  .popper__arrow {
+    display: none;
+  }
+
+  .el-range__close-icon {
+    position: absolute;
+    right: 5px;
+    top: 2px;
+  }
+
+  .el-range-separator {
+    padding: 0;
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC, Microsoft YaHei;
+    font-weight: 400;
+    color: #cccccc;
+  }
+
+  .icon-right {
+    color: #bfbfbf;
+    top: 9px;
+    right: 10px;
+    position: absolute;
+    font-size: 14px;
+  }
+
+  .el-icon-circle-close {
+    color: #bfbfbf;
+    position: absolute;
+    right: 5px;
+    top: 2px;
+    background: #fff;
+    z-index: 20;
+  }
+
+  .el-range-editor--small .el-range__close-icon {
+    line-height: 25px;
+  }
+}
+
+.ys-date {
+  .el-input__icon {
+    display: none;
+  }
+
+  .el-input__inner {
+    padding-left: 13px;
+  }
+
+  .icon-right {
+    color: #bfbfbf;
+    top: 9px;
+    right: 10px;
+    position: absolute;
+    font-size: 14px;
+  }
+}
+
+.ys-date-range {
+  display: inline-block;
+
+  .ys-date-range-saperator {
+    display: inline-block;
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #bfbfbf;
+    width: 20px;
+    text-align: center;
+    line-height: 32px;
+    background: #fff;
+  }
+}
+
+.ys-number-range--border {
+  font-size: 0;
+  line-height: 0;
+  display: inline-block;
+
+  .el-input__inner {
+    text-align: center !important;
+  }
+
+  .ys-number-range-saperator {
+    display: inline-block;
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #bfbfbf;
+    width: 20px;
+    text-align: center;
+    line-height: 32px;
+    background: #fff;
+  }
+}
+
+.ys-select-range {
+  font-size: 0;
+  line-height: 0;
+  display: inline-block;
+
+  .el-input__inner {
+    text-align: center !important;
+  }
+
+  .ys-select-range-saperator {
+    display: inline-block;
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #bfbfbf;
+    width: 20px;
+    text-align: center;
+    line-height: 32px;
+    background: #fff;
+  }
+}
+
+.el-textarea__inner {
+  border-color: #d9d9d9;
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.65);
+
+  &::placeholder {
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #bfbfbf;
+  }
+}
+
+.el-input--prefix {
+  .el-input__prefix {
+    .ys-input-prefix {
+      font-size: 14px;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #595959;
+      margin-left: 7px;
+      line-height: 32px;
+    }
+  }
+}
+
+.el-input--suffix {
+  .el-input__suffix {
+    .ys-input-suffix {
+      font-size: 14px;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #595959;
+      margin-right: 7px;
+      line-height: 32px;
+    }
+  }
+}
+
+.el-input-group__prepend {
+  .el-input--suffix {
+    .el-input__inner {
+      padding-left: 12px;
+    }
+  }
+}

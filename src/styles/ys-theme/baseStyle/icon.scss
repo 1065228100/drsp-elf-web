@@ -1,0 +1,66 @@
+.ys-icon {
+    font-size: 14px;
+    color: #8C8E93;
+    &:hover {
+        color: #555555;
+    }
+}
+
+
+.ys-icon-mini {
+  width: 24px;
+  height: 24px;
+}
+
+.ys-icon-function {
+  width: 44px;
+  height: 44px;
+}
+
+.ys-icon-modal {
+  width: 64px;
+  height: 64px;
+}
+
+.ys-icon-img {
+  overflow: hidden;
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: top;
+  div {
+    display: flex;
+    justify-content: center; /* 水平居中 */
+    align-items: center; /* 垂直居中 */
+    width: 100%;
+    height: 100%;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* 让图像充满容器并保持长宽比 */
+    }
+  }
+}
+
+.ys-icon-square {
+  border-radius: 4px;
+  width: 100px;
+  height: 100px;
+}
+
+.ys-icon-rect1 {
+  border-radius: 4px;
+  width: 90px;
+  height: 110px;
+}
+
+.ys-icon-rect2 {
+  border-radius: 4px;
+  width: 110px;
+  height: 90px;
+}
+
+.ys-icon-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50% !important;
+}

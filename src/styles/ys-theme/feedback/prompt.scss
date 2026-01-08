@@ -1,0 +1,168 @@
+.ys-icon-intro {
+  display: inline-block;
+  width: 150px;
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: #666666;
+  line-height: 20px;
+}
+.ys-icon-weak {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 14px;
+  color: #bfbfbf;
+  border: 1px solid #bfbfbf;
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ys-notification-icon {
+  font-size: 14px;
+  color: #bfbfbf;
+}
+
+.ys-notification-icon-strong {
+  &.el-icon-info {
+    color: #165dff;
+  }
+  &.el-icon-warning {
+    color: #ffbb54;
+  }
+  &.el-icon-question {
+    color: #ff7d00;
+  }
+}
+
+.el-tooltip__popper.is-light {
+  box-shadow: 0px 6px 30px 5px rgba(0, 0, 0, 0.05), 0px 16px 24px 2px rgba(0, 0, 0, 0.04),
+    0px 8px 10px -5px rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  border: 1px solid #dcdcdc;
+}
+
+.el-tooltip__popper.is-light[x-placement^='right'] .popper__arrow {
+  border-right-color: #dcdcdc;
+}
+
+.el-tooltip__popper.is-light[x-placement^='top'] .popper__arrow {
+  border-top-color: #dcdcdc;
+}
+
+.el-tooltip__popper.is-light[x-placement^='bottom'] .popper__arrow {
+  border-bottom-color: #dcdcdc;
+}
+
+.el-tooltip__popper.is-light[x-placement^='left'] .popper__arrow {
+  border-left-color: #dcdcdc;
+}
+
+.el-tooltip__popper.is-dark {
+  background: rgba(0, 0, 0, 0.85);
+  box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.06);
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 17px;
+}
+
+.el-tooltip__popper[x-placement^='top'] .popper__arrow {
+  bottom: -5px;
+}
+
+.ys-prompt-icon {
+  cursor: pointer;
+}
+
+.el-tooltip__popper[x-placement^='top'] {
+  max-width: 172px;
+}
+
+.ys-tooltip-noArrow {
+  max-width: 172px;
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.85);
+  box-shadow: 0px 6px 12px 0px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 9px 12px;
+}
+
+.ys-tooltip-noArrow-small {
+  max-width: 172px;
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.85);
+  box-shadow: 0px 6px 12px 0px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 6px 8px;
+}
+
+.ys-popover {
+  padding: 16px;
+  width: 240px !important;
+  .ys-popover-title {
+    margin-left: 8px;
+  }
+  .ys-popover-buttons {
+    text-align: right;
+    margin-top: 20px;
+  }
+}
+
+.ys-tooltip-data {
+  background: rgba(0, 0, 0, 0.85);
+  box-shadow: 0px 6px 12px 0px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: #ffffff;
+  display: inline-block;
+  padding: 9px 12px;
+  line-height: 18px;
+  .ys-tooltip-data-dot {
+    border-radius: 50%;
+    width: 6px;
+    height: 6px;
+    display: inline-block;
+    vertical-align: top;
+    margin-top: 7px;
+    margin-right: 6px;
+  }
+}
+
+.ys-tooltip-data-light {
+  background: #ffffff;
+  box-shadow: 0px 6px 12px 0px rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  opacity: 0.9;
+  display: inline-block;
+  padding: 9px 12px;
+  .ys-tooltip-data-dot {
+    border-radius: 50%;
+    width: 6px;
+    height: 6px;
+    display: inline-block;
+    vertical-align: top;
+    margin-top: 7px;
+    margin-right: 6px;
+  }
+  .ys-tooltip-data-light-title {
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #999999;
+  }
+}

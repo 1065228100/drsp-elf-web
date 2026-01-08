@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 119</title>
+    <g id="Web" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="工程详情备份" transform="translate(-124.000000, -222.000000)">
+            <g id="编组-120" transform="translate(8.000000, 214.000000)">
+                <g id="编组-119" transform="translate(116.000000, 8.000000)">
+                    <rect id="矩形备份-2" x="0" y="0" width="24" height="24"></rect>
+                    <g id="编组-117" transform="translate(4.000000, 4.000000)">
+                        <path d="M3,0 L11.000993,0 L11.000993,0 L14,3.01068691 L14,13 C14,13.5522847 13.5522847,14 13,14 L3,14 C2.44771525,14 2,13.5522847 2,13 L2,1 C2,0.44771525 2.44771525,1.01453063e-16 3,0 Z" id="矩形备份-3" fill="#317DFF"></path>
+                        <rect id="矩形备份-4" fill="#00D6B9" x="0" y="11" width="16" height="5" rx="1"></rect>
+                        <rect id="矩形备份-5" fill="#FFFFFF" x="11" y="13" width="3" height="1" rx="0.5"></rect>
+                        <circle id="椭圆形备份-2" fill="#FFFFFF" cx="4.5" cy="4.5" r="1"></circle>
+                        <circle id="椭圆形备份-3" fill="#FFFFFF" cx="4.5" cy="7.5" r="1"></circle>
+                        <rect id="矩形备份-6" fill="#FFFFFF" x="6" y="4" width="5" height="1" rx="0.5"></rect>
+                        <rect id="矩形备份-7" fill="#FFFFFF" x="6" y="7" width="5" height="1" rx="0.5"></rect>
+                        <path d="M11,0 L13,0 C13.5522847,-1.01453063e-16 14,0.44771525 14,1 L14,3 L14,3 L11,0 Z" id="矩形备份-8" fill="#FFFFFF" transform="translate(12.500000, 1.500000) scale(-1, -1) translate(-12.500000, -1.500000) "></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

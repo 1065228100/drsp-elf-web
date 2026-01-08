@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 2</title>
+    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="派单运营平台" transform="translate(-20.000000, -134.000000)">
+            <g id="编组-2" transform="translate(20.000000, 134.000000)">
+                <rect id="矩形" x="0" y="0" width="24" height="24"></rect>
+                <g id="编组" transform="translate(4.000000, 3.000000)">
+                    <path d="M1.77999997,0 L11,0 C13.7614237,-5.07265313e-16 16,2.23857625 16,5 L16,16 C16,17.1045695 15.1045695,18 14,18 L2,18 C0.8954305,18 1.3527075e-16,17.1045695 0,16 L0,1.77999997 C-1.20390966e-16,0.796933132 0.796933132,6.24675658e-16 1.77999997,0 Z" id="矩形" fill="#00D6B9"></path>
+                    <path d="M1.77999997,1.49707965 L11,1.49707965 C13.7614237,1.49707965 16,3.7356559 16,6.49707965 L16,16.22 C16,17.2030669 15.2030669,18 14.22,18 L1.77999997,18 C0.796933132,18 -3.23698244e-16,17.2030669 0,16.22 L0,3.27707962 C-1.20390966e-16,2.29401278 0.796933132,1.49707965 1.77999997,1.49707965 Z" id="矩形" fill="#317DFF"></path>
+                    <text id="绩" font-family="YouSheShaYuFeiTeJianKangTi" font-size="11" font-weight="normal" fill="#FFFFFF">
+                        <tspan x="3" y="13">绩</tspan>
+                    </text>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

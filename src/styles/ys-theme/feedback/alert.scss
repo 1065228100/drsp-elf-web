@@ -1,0 +1,81 @@
+.ys-alert {
+  width: 1118px;
+  border-radius: 2px;
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.9);
+  line-height: 54px;
+  padding: 0 24px;
+  margin-top: 8px;
+  .ys-alert-icon {
+    margin-right: 9px;
+    font-size: 18px;
+    vertical-align: top;
+    margin-top: 19px;
+  }
+  .ys-alert-operation {
+    float: right;
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.6);
+    line-height: 54px;
+    cursor: pointer;
+  }
+  .ys-alert-close {
+    float: right;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 56px;
+    color: rgba(0, 0, 0, 0.6);
+  }
+  .ys-alert-infoContainer {
+    display: inline-block;
+    line-height: 20px;
+    font-size: 0;
+    .ys-alert-infoContainer--main--hide {
+      height: 40px;
+      overflow-y: hidden;
+    }
+    .ys-alert-infoContainer--main {
+      margin-top: 17px;
+      font-size: 14px;
+    }
+    .ys-alert-infoContainer--sub {
+      margin-top: 8px;
+      font-size: 14px;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: rgba(0, 0, 0, 0.6);
+    }
+  }
+}
+
+.ys-alert--normal {
+  background: $color-midlight;
+  .ys-alert-icon {
+    color: $color-primary;
+  }
+}
+
+.ys-alert--success {
+  background: #bcebdc;
+  .ys-alert-icon {
+    color: #00a870;
+  }
+}
+
+.ys-alert--warning {
+  background: #f9e0c7;
+  .ys-alert-icon {
+    color: #ed7b2f;
+  }
+}
+
+.ys-alert--error {
+  background: #f9d7d9;
+  .ys-alert-icon {
+    color: #e34d59;
+  }
+}

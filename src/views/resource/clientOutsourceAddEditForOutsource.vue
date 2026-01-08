@@ -1,0 +1,370 @@
+<template>
+  <div class="main-page app-container">
+    <div class="form-box" v-cLoading="loading">
+      <el-form label-width="120px" :model="listForm" :rules="formRules" ref="providerOutsource">
+        <div class="cate-model">
+          <div class="model-title">完成备案，即可获得更多推荐项目工程</div>
+          <el-form-item label="企业名称:" prop="name">
+            <el-input v-model="listForm.name" placeholder="请输入您的企业名称" disabled />
+          </el-form-item>
+          <el-form-item label="经办人:" prop="operator">
+            <el-input v-model="listForm.operator" placeholder="请填写经办人" />
+          </el-form-item>
+          <el-form-item label="经办人手机号:" prop="operatorPhone">
+            <el-input v-model="listForm.operatorPhone" placeholder="请填写经办人手机号" disabled />
+          </el-form-item>
+          <el-form-item label="企业法人:" prop="legal">
+            <el-input v-model="listForm.legal" placeholder="请填写法人姓名" />
+          </el-form-item>
+          <el-form-item label="联系地址:" prop="contactAddress">
+            <area-selection
+              :province-id.sync="listForm.province"
+              :city-id.sync="listForm.city"
+              :area-id.sync="listForm.area"
+              v-model="contactAddress"
+            />
+          </el-form-item>
+          <el-form-item prop="detailAddress">
+            <el-input v-model="listForm.detailAddress" placeholder="请填写详细联系地址" />
+          </el-form-item>
+        </div>
+        <div class="cate-model">
+          <el-form-item label="开户银行:" prop="bank">
+            <el-input v-model="listForm.bank" placeholder="请输入开户银行" />
+          </el-form-item>
+          <el-form-item label="开户行账号:" prop="bankAccount">
+            <el-input v-model="listForm.bankAccount" placeholder="请输入开户行账号" />
+          </el-form-item>
+          <el-form-item label="税号:" prop="taxNo">
+            <el-input v-model="listForm.taxNo" placeholder="请输入税号" />
+          </el-form-item>
+        </div>
+        <div class="cate-model">
+          <el-form-item label="营业执照:" prop="license">
+            <img-upload :file-list.sync="licenses" :limit="1" />
+          </el-form-item>
+          <el-form-item label="资质证书:" prop="certificate">
+            <img-upload :file-list.sync="certificates" />
+          </el-form-item>
+          <el-form-item>
+            <p class="mark">仅支持格式为png. jpg. 大小在5M以内的图片上传，1-9张</p>
+          </el-form-item>
+        </div>
+        <div class="cate-model">
+          <el-form-item label="服务能力:" class="none-margin"><p class="mark">最多选三项</p></el-form-item>
+          <el-form-item prop="scopes">
+            <el-checkbox-group v-model="listForm.scopes" :max="3">
+              <el-checkbox v-for="(item, index) in serverTags" :key="index" :label="item.id">
+                {{ item.value }}
+              </el-checkbox>
+            </el-checkbox-group>
+          </el-form-item>
+        </div>
+        <div class="cate-model none-border">
+          <div class="model-title">服务区域</div>
+          <el-form-item label="常住地:" prop="permanent">
+            <area-selection
+              level="city"
+              :province-id.sync="listForm.permanent.province"
+              :city-id.sync="listForm.permanent.city"
+            />
+          </el-form-item>
+          <template v-for="(item, index) in listForm.serviceAreaList">
+            <el-form-item :label="index === 0 ? '客服务区域:' : ''" :key="index" class="relative">
+              <area-selection level="city" :province-id.sync="item.province" :city-id.sync="item.city" />
+              <el-button
+                class="delete-btn"
+                circle
+                type="danger"
+                icon="el-icon-delete-solid"
+                @click="tapDeleteRow(index)"
+              />
+            </el-form-item>
+          </template>
+          <el-form-item>
+            <el-button type="primary" plain @click="addServerArea" size="small">+添加服务区域</el-button>
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="tapRecord" v-if="enableSubmit">提交备案</el-button>
+            <el-button type="default" @click="tapSave" v-if="listForm.status !== 1 && enableSubmit">保存</el-button>
+            <el-button type="default" @click="tapCancel">取消</el-button>
+          </el-form-item>
+        </div>
+      </el-form>
+    </div>
+  </div>
+</template>
+
+<script>
+import AreaSelection from '../../components/areaSelection/index'
+import ImgUpload from '../../components/imgUpload/index'
+import { phoneValidator } from '../../utils/validators'
+import ApiFoundation from '@/apis/foundation'
+import ApiOutsource from '@/apis/outsource'
+import { DictTypeList, OutsourceStatusList } from '../../config/enums'
+import Tool from './../../utils/tool'
+import Utils from './../../utils'
+
+function getFormRules() {
+  return {
+    name: [{ required: true, message: '请输入企业名称' }],
+    operator: [{ required: true, message: '请填写你的经办人'}],
+    operatorPhone: [{ required: true, validator: phoneValidator }],
+    legal: [{ required: true, message: '请输入企业法人'}],
+    contactAddress: [
+      {
+        required: true,
+        validator: (rules, value, callback) => {
+          if (this.listForm.province && this.listForm.city && this.listForm.area) {
+            return callback()
+          }
+          return callback(new Error('请完整选择省市区'))
+        }
+      }
+    ],
+    detailAddress: [{ required: true, message: '请填写详细地址', trigger: 'change' }],
+    bank: [{ required: true, message: '请输入开户银行' }],
+    bankAccount: [{ required: true, message: '请输入开户银行账号'}],
+    taxNo: [{ required: true, message: '请输入开户税号' }],
+    license: [
+      {
+        required: true,
+        validator: (rule, value, callback) => {
+          if (this.licenses.length) {
+            return callback()
+          }
+          return callback(new Error('请上传营业执照'))
+        }
+      }
+    ],
+    certificate: [
+      {
+        required: true,
+        validator: (rule, value, callback) => {
+          if (this.certificates.length) {
+            return callback()
+          }
+          return callback(new Error('请上传资质证书'))
+        }
+      }
+    ],
+    scopes: [
+      {
+        required: true,
+        validator: (rule, value, callback) => {
+          if (this.listForm.scopes && this.listForm.scopes.length) {
+            return callback()
+          }
+          return callback(new Error('请选择服务能力'))
+        }
+      }
+    ],
+    permanent: [
+      {
+        required: true,
+        validator: (rule, value, callback) => {
+          if (this.listForm.permanent && this.listForm.permanent.province && this.listForm.permanent.city) {
+            return callback()
+          }
+          return callback(new Error('请选择服务常驻地'))
+        }
+      }
+    ]
+  }
+}
+
+export default {
+  name: 'clientOutsourceAddEdit',
+  components: { ImgUpload, AreaSelection },
+  data() {
+    return {
+      OutsourceStatusList,
+      serverTags: [],
+      loading: true,
+      certificates: [], //资质证书列表
+      licenses: [], //营业执照列表
+      formRules: getFormRules.call(this),
+      contactAddress: '',
+      listForm: {
+        name: '',
+        operator: '',
+        operatorPhone: '',
+        legal: '', //企业法人
+        province: '',
+        city: '',
+        area: '',
+        detailAddress: '', //详细地址
+        bank: '', //开户银行
+        bankAccount: '', //开户行账号
+        taxNo: '',
+        scopes: [],
+        permanent: {
+          province: '',
+          city: ''
+        },
+        status: 0, //状态
+        type: '', //类型
+        serviceAreaList: [{ province: '', city: '' }]
+      }
+    }
+  },
+  computed: {
+    isEdit() {
+      return !!this.$route.query.isEdit
+    },
+    outsourcerId() {
+      return this.$route.query.outsourcerId
+    },
+    enableSubmit() {
+      return this.listForm.status !== 2
+    }
+  },
+  mounted() {
+    this.querySeverList()
+    this.queryOutsourceDetail()
+  },
+  methods: {
+    querySeverList() {
+      this.loading = true
+      ApiFoundation.dictListType({ type: DictTypeList.OutsourcerScopeType })
+        .then((res) => {
+          this.loading = false
+          this.serverTags = [].concat(res.result)
+        })
+        .catch((err) => {
+          this.$log(err)
+          this.loading = false
+          err.errMsg && this.$message.error(err.errMsg)
+        })
+    },
+    verifyForm() {
+      let validStatus
+      this.$refs['providerOutsource'].validate((valid) => {
+        validStatus = valid
+      })
+      return !!validStatus
+    },
+    //点击备案
+    tapRecord() {
+      if (this.verifyForm()) {
+        this.$log('点击备案')
+        const params = this.getQueryParams(2)
+        this.$log(params)
+        this.loading = true
+        ApiOutsource.enterpriseOutsourceSave(params)
+          .then((res) => {
+            this.loading = false
+            this.$message.success('提交备案成功')
+            this.$router.back()
+            this.$log(res)
+          })
+          .catch((err) => {
+            this.loading = false
+            this.$log(err)
+            err.errMsg && this.$message.error(err.errMsg)
+          })
+      }
+    },
+    //点击保存
+    tapSave() {
+      this.$log('点击保存')
+      if (this.verifyForm()) {
+        const params = this.getQueryParams(1)
+        this.$log(params)
+        this.loading = true
+        ApiOutsource.enterpriseOutsourceSave(params)
+          .then((res) => {
+            this.loading = false
+            this.$message.success('保存成功')
+            this.$router.back()
+            this.$log(res)
+          })
+          .catch((err) => {
+            this.loading = false
+            this.$log(err)
+            err.errMsg && this.$message.error(err.errMsg)
+          })
+      }
+    },
+    //1 新增或编辑人员备案 2 提交人员备案审核 3 人员备案审核
+    getQueryParams(type = 1) {
+      const params = { ...this.listForm }
+      const certificateList = Tool.fileListByImgUpload(this.certificates)
+      const licenseList = Tool.fileListByImgUpload(this.licenses)
+      const serviceAreaList = this.listForm.serviceAreaList.filter((item) => {
+        return item.province && item.city
+      })
+      serviceAreaList.unshift(this.listForm.permanent)
+      params.serviceAreaList = serviceAreaList
+      params.type = type
+      params.certificateList = certificateList
+      params.license = licenseList[0]
+      params.provinceInfo = this.contactAddress[0]
+      params.cityInfo = this.contactAddress[1]
+      params.areaInfo = this.contactAddress[2]
+      return params
+    },
+    queryOutsourceDetail() {
+      this.loading = true
+      ApiOutsource.enterpriseOutsourceDetail({ outsourcerId: this.outsourcerId })
+        .then((res) => {
+          this.loading = false
+          if (res.serviceAreaList) {
+            res.permanent = res.serviceAreaList.shift()
+          }
+          if (res.address) {
+            res.detailAddress = Utils.getDetailAddress(res.address)
+          }
+          if (!res.serviceAreaList) {
+            // 防止为null时覆盖listform中的数据结构
+            delete res.serviceAreaList
+          }
+          if (!res.scopes) {
+            // 防止为null时覆盖listform中的数据结构
+            delete res.scopes
+          }
+          this.listForm = { ...this.listForm, ...res }
+
+          if (res.certificateList && res.certificateList.length) {
+            this.certificates = res.certificateList.map((item) => ({ url: item }))
+          }
+          if (res.license) {
+            this.licenses = [{ url: res.license }]
+          }
+        })
+        .catch((err) => {
+          this.loading = false
+          this.$log(err)
+          err.errMsg && this.$message.error(err.errMsg)
+        })
+    },
+    addServerArea() {
+      this.listForm.serviceAreaList.push({
+        province: '',
+        city: ''
+      })
+    },
+    tapDeleteRow(index) {
+      this.listForm.serviceAreaList.splice(index, 1)
+    },
+    tapCancel() {
+      this.$router.back()
+    }
+  }
+}
+</script>
+
+<style scoped lang="scss">
+@import './style/resourceCreateEdit';
+.app-container {
+  padding: 10px;
+  .form-box {
+    padding: 20px 15px;
+    .delete-btn {
+      position: absolute;
+      right: 0;
+      top: 0;
+    }
+  }
+}
+</style>

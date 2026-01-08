@@ -1,0 +1,174 @@
+.ys-flag {
+  height: 22px;
+  border-radius: 11px;
+  line-height: 22px;
+  display: inline-block;
+  span {
+    font-size: 14px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  &:before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: black;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: top;
+    margin-top: 8px;
+  }
+}
+.ys-flag-success {
+  background: #edfbe8;
+  color: #35c048;
+  padding: 0 10px;
+  &:before {
+    background: #35c048;
+  }
+}
+.ys-flag-close {
+  background: #f5f5f5;
+  color: #737373;
+  padding: 0 10px;
+  &:before {
+    background: #737373;
+  }
+}
+.ys-flag-error {
+  background: #fff2f0;
+  color: #f14748;
+  padding: 0 10px;
+  &:before {
+    background: #f14748;
+  }
+}
+.ys-flag-normal {
+  background: #edf7ff;
+  color: #2c6bff;
+  padding: 0 10px;
+  &:before {
+    background: #2c6bff;
+  }
+}
+.ys-flag-online {
+  background: #f6ffec;
+  color: #52c41a;
+  padding: 0 10px;
+  &:before {
+    background: #52c41a;
+  }
+}
+
+.ys-flag-content {
+  height: 16px;
+  border-radius: 2px;
+  font-size: 12px;
+  font-family: PingFangSC-Medium;
+  line-height: 16px;
+  display: inline-block;
+  padding: 0 5px;
+}
+
+.ys-flag-tip {
+  background: #2c6bff;
+  color: #ffffff;
+}
+
+.ys-flag-new {
+  background: #fd202b;
+  color: #ffffff;
+}
+
+.ys-flag-vip {
+  background: #333333;
+  color: #ffdfb0;
+}
+
+.ys-flag-gray {
+  background: #babcc3;
+  color: #ffffff;
+}
+
+.ys-flag-word {
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.ys-flag-word-success {
+  color: #22b541;
+}
+
+.ys-flag-word-warning {
+  color: #f29217;
+}
+
+.ys-flag-word-error {
+  color: #f14748;
+}
+
+.ys-flag-word-disabled {
+  color: #cccccc;
+}
+
+.ys-flag-word-normal {
+  color: #2c6bff;
+}
+
+.ys-flag-label {
+  height: 28px;
+  border-radius: 16px;
+  display: inline-block;
+  padding: 0 15px;
+  line-height: 28px;
+  span {
+    font-size: 12px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    line-height: 17px;
+  }
+}
+
+.ys-flag-label-main {
+  background: #e7fdfe;
+  span {
+    color: #0fc7cf;
+  }
+}
+
+.ys-flag-label-sub {
+  background: #e3ffe9;
+  span {
+    color: #0bb932;
+  }
+}
+
+.el-tag--dark {
+  height: 28px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 28px;
+  font-family: PingFangSC-Regular, PingFang SC;
+}
+
+.el-tag--dark.el-tag--success {
+  background: #e8ffea;
+  color: #00b42a;
+  border-color: #e8ffea;
+  .el-tag__close {
+    color: #00b42a;
+  }
+}
+
+.el-tag--dark.el-tag--danger {
+  background: #ffece8;
+  color: #f53f3f;
+  border-color: #ffece8;
+  .el-tag__close {
+    color: #f53f3f;
+  }
+}

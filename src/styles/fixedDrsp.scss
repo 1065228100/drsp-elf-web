@@ -1,0 +1,173 @@
+.el-table th.el-table__cell>.cell {
+  font-size: 14px !important;
+  font-family: PingFangSC-Medium !important;
+  color: #000000 !important;
+  line-height: 20px !important;
+}
+
+.el-button:not(.el-button--text) {
+  border-radius: 4px !important;
+}
+
+.el-table th.el-table__cell.is-leaf {
+  background-color: #f6f7fa !important;
+}
+
+
+.el-table th.el-table__cell.is-leaf {
+  padding: 0;
+  height: 48px;
+  background: #f7f9fc !important;
+}
+
+.el-table th.el-table__cell>.cell {
+  font-size: 14px !important;
+  font-family: PingFangSC-Medium !important;
+  color: #000000 !important;
+  line-height: 20px !important;
+}
+
+.el-table th.el-table__cell.is-leaf {
+  border-bottom: 1px solid #e7e9ed !important;
+}
+
+.el-table td.el-table__cell>.cell {
+  font-size: 14px !important;
+  font-family: PingFangSC-Regular, PingFang SC !important;
+  font-weight: 400 !important;
+  color: rgba(51, 51, 51, 0.9) !important;
+  line-height: 20px !important;
+}
+
+.el-table .el-table__cell {
+  padding: 10px 0;
+}
+
+.el-table td.el-table__cell {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.el-table tbody tr:hover>td.el-table__cell {
+  background: #fafafa;
+}
+
+.el-table td:first-child .cell,
+.el-table th:first-child .cell {
+  padding-left: 24px !important;
+}
+
+
+//分页器
+
+.el-pagination__total {
+  float: left;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  font-size: 14px;
+  color: rgba(34, 34, 34, 0.9);
+}
+
+.el-pagination .el-select .el-input {
+  width: 90px;
+}
+
+.el-pagination__sizes {
+  width: 90px;
+  height: 32px !important;
+  background: #FFFFFF;
+  border-radius: 4px;
+  border: 1px solid #D9D9D9;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  font-size: 14px;
+  color: #333333;
+  line-height: 31px !important;
+  margin-right: 16px;
+
+  .el-select .el-input {
+    margin: 0;
+  }
+
+  .el-select .el-input .el-input__inner {
+    width: 86px;
+    border-radius: 3px;
+    padding: 0;
+    margin: 0;
+    margin-right: 4px;
+    box-sizing: border-box;
+    border: none;
+    background-color: #fff;
+  }
+}
+
+.el-pager li {
+  vertical-align: top;
+  display: inline-block;
+  font-size: 13px;
+  min-width: 32px;
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  background: #FFFFFF;
+  border-radius: 4px;
+  border: 1px solid #E5E6E8;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-align: center;
+  margin: 0 4px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  font-size: 14px;
+  color: #333333;
+}
+
+.el-pager li.active {
+  color: #317DFF;
+  cursor: default;
+  font-weight: bold;
+  border: 1px solid #317DFF;
+}
+
+.btn-prev,
+.btn-next {
+  vertical-align: top;
+  display: inline-block;
+  font-size: 13px;
+  min-width: 32px !important;
+  width: 32px;
+  height: 32px !important;
+  line-height: 32px !important;
+  background: #FFFFFF;
+  border-radius: 4px;
+  border: 1px solid #E5E6E8;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-align: center;
+  margin: 0 4px !important;
+  padding: 0 10px !important;
+}
+
+.el-pagination__jump {
+  height: 32px !important;
+  line-height: 32px !important;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  font-size: 14px;
+  color: #333333;
+}
+
+.page {
+  margin-top: 20px;
+  text-align: right;
+  padding-right: 40px !important;
+}
+
+.el-button {
+  font-weight: 400 !important;
+}
+
+.router-link-active {
+  span {
+    font-family: PingFangSC-medium;
+  }
+}

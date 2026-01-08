@@ -1,0 +1,46 @@
+.cate-model {
+  padding: 30px 0 40px;
+  border-bottom: 1px solid #ddd;
+  &.none-border {
+    border-bottom: 0;
+  }
+  .model-title {
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 0 20px;
+    position: relative;
+    top: -20px;
+  }
+  .el-form-item {
+    width: 700px;
+    &.auto-width {
+      width: auto;
+    }
+    &.none-margin {
+      margin: 0;
+    }
+  }
+  .mark {
+    font-size: 14px;
+    color: #999;
+  }
+}
+
+.outsource-menu-line {
+  height: 40px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  .menu-item {
+    cursor: pointer;
+    margin: 0 30px;
+    height: 40px;
+    line-height: 40px;
+    padding: 0 15px;
+    &.active {
+      color: #0086fa;
+      border-bottom: 2px solid #0086fa;
+    }
+  }
+}

@@ -1,0 +1,415 @@
+body {
+  height: 100%;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;
+  /* font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif; */
+}
+
+label {
+  font-weight: 700;
+}
+
+html {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+#app {
+  height: 100%;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+.no-padding {
+  padding: 0 !important;
+}
+
+.padding-content {
+  padding: 4px 0;
+}
+
+a:focus,
+a:active {
+  outline: none;
+}
+
+a,
+a:focus,
+a:hover {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+
+.font-bold {
+  font-weight: bold;
+}
+
+div:focus {
+  outline: none;
+}
+
+.fr {
+  float: right;
+}
+
+.fl {
+  float: left;
+}
+
+.pr-5 {
+  padding-right: 5px;
+}
+
+.pl-5 {
+  padding-left: 5px;
+}
+
+.blue {
+  color: #66b1ff;
+}
+
+.green {
+  color: #008000;
+}
+
+.warning {
+  color: #e6a23c;
+}
+
+.block {
+  display: block;
+}
+
+.red {
+  color: #f53c3c;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.inlineBlock {
+  display: block;
+}
+
+.clearfix:after {
+  visibility: hidden;
+  display: block;
+  font-size: 0;
+  content: ' ';
+  clear: both;
+  height: 0;
+}
+
+.app-container {
+  padding: 20px;
+}
+
+.flex-container {
+  display: flex;
+}
+
+.column-flex {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex1 {
+  flex: 1 !important;
+}
+
+.flex2 {
+  flex-basis: 48% !important;
+}
+
+.paddingl20 {
+  padding-left: 20px !important;
+}
+
+.paddingr10 {
+  padding-right: 10px !important;
+}
+
+.paddingl10 {
+  padding-left: 10px !important;
+}
+
+.paddinglr20 {
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.filter-line-container {}
+
+.filter-line-container .filter-line-form {
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.filter-line-form .el-form-item {
+  display: inline-block;
+  vertical-align: middle;
+  margin-bottom: 10px;
+  margin-right: 10px;
+}
+
+.filter-line-form .el-form-item .short-cell {
+  width: 160px;
+}
+
+.filter-line-form .el-form-item .media-cell {
+  width: 200px;
+}
+
+.filter-container {
+  /*padding-bottom: 10px;*/
+}
+
+.batch-operation {
+  padding: 20px 15px;
+}
+
+.blue-before-point {
+  position: relative;
+  padding-left: 20px;
+}
+
+.blue-before-point:before {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  margin-top: -3px;
+  content: ' ';
+  width: 6px;
+  height: 6px;
+  background-color: #1890ff;
+  border-radius: 50%;
+}
+
+.align-left {
+  text-align: left;
+}
+
+.full-image {
+  width: 100%;
+  height: 100%;
+}
+
+.relative {
+  position: relative;
+}
+
+.main-page {
+  background-color: #fff;
+  /* min-height: 100%; */
+  padding: 20px 20px 20px;
+  border-radius: 8px;
+}
+
+.filter-container .filter-item {
+  display: inline-block;
+  vertical-align: middle;
+  margin-bottom: 10px;
+}
+
+.el-form-item.form-item-space1 {
+  width: 100%;
+  display: block;
+}
+
+.form-item-space2 .el-form-item,
+.el-form-item.form-item-space2 {
+  width: 49%;
+  display: inline-block;
+}
+
+.form-item-space3 .el-form-item,
+.el-form-item.form-item-space3 {
+  width: 33%;
+  display: inline-block;
+}
+
+.filter-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filter-form .el-form-item {
+  flex-grow: 1;
+  flex-basis: 33%;
+  padding: 0 10px;
+  margin-bottom: 12px;
+}
+
+.filter-form.s-filter-form .el-form-item {
+  flex-basis: 25%;
+}
+
+.filter-form.s-filter-form .el-form-item.flex2 {
+  flex-basis: 50%;
+}
+
+.filter-form.s-filter-form .el-form-item .search-btn {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.order-page-content .tip-alert {
+  background-color: #e6f7ff;
+  border: 1px solid #91d5ff;
+}
+
+.order-page-content .tip-alert i {
+  font-size: 16px;
+  color: #0086fa;
+}
+
+/*re write css 设置tag 最上面那条强制不换行*/
+.tag-bar-list .el-scrollbar__view {
+  white-space: nowrap;
+}
+
+.text-overflow {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.el-drawer__header {
+  margin-bottom: 0;
+}
+
+.fc {
+  display: flex;
+  align-items: center;
+}
+
+.fb {
+  display: flex;
+  justify-content: space-between;
+}
+.fbe {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.fbc {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fcc {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fec {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.warpBox {
+  border-radius: 8px;
+  box-shadow: 0px 2px 10px 0px rgba(12, 31, 80, 0.08);
+  background-color: #FFFFFF;
+  overflow: hidden;
+  color: #303133;
+  transition: 0.3s;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.el-form .el-form-item .el-form-item__content {
+  padding-left: 0 !important;
+}
+
+.row-1 {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  word-break: break-all;
+}
+
+.row-2 {
+  text-overflow: -o-ellipsis-lastline;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.row-3 {
+  text-overflow: -o-ellipsis-lastline;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+/* 动态搜索表单 */
+.es-common-search-form-content .el-form .el-form-item .el-form-item__content {
+  padding-left: 20px;
+  line-height: 32px;
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: #354052;
+  margin-right: 10px !important
+}
+
+.es-common-search-form-content .el-form-item__content, .es-common-search-form-content .el-form-item__label {
+  line-height: 32px;
+}
+
+.es-common-search-form-content .el-form .el-form-item {
+  margin-bottom: 16px;
+}
+/* 动态新增/编辑表单 */
+.es-common-info-form-content .el-form-item__content, .es-common-info-form-content .el-form-item__label {
+  line-height: 32px;
+}
+.es-common-info-form-content .el-form .el-form-item {
+  margin-bottom: 20px;
+}
+.es-common-info-form-content .el-input--small.el-input--suffix:not(.limitWord) .el-input__inner {
+  padding-right: 80px;
+}
+.dialog .el-dialog .es-common-info-form-content .el-form-item__error{
+  padding-top: 4px !important;
+}
+/* 弹窗 */
+.es-common-form-layer-content .el-dialog__wrapper .el-dialog{
+  width: 650px !important;
+}
+

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 37</title>
+    <g id="智能工单" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="维修工单" transform="translate(-20.000000, -266.000000)">
+            <g id="编组-37" transform="translate(20.000000, 266.000000)">
+                <rect id="矩形" x="0" y="0" width="24" height="24"></rect>
+                <g id="编组" transform="translate(5.000000, 3.000000)">
+                    <rect id="矩形" fill="#317DFF" x="0" y="1.59703299" width="14" height="16" rx="1.77999997"></rect>
+                    <path d="M4.70000005,0 L9.29999995,0 C9.96274168,-1.2174368e-16 10.5,0.537258322 10.5,1.20000005 L10.5,1.6 L10.5,1.6 L3.5,1.6 L3.5,1.20000005 C3.5,0.537258322 4.03725832,1.2174368e-16 4.70000005,0 Z" id="矩形" fill="#00D6B9"></path>
+                    <rect id="矩形" fill="#FFFFFF" x="2" y="6.59703299" width="8" height="1.6" rx="0.8"></rect>
+                    <path d="M2.8,9.80352913 L6.2,9.80352913 C6.6418278,9.80352913 7,10.1617013 7,10.6035291 C7,11.0453569 6.6418278,11.4035291 6.2,11.4035291 L2.8,11.4035291 C2.3581722,11.4035291 2,11.0453569 2,10.6035291 C2,10.1617013 2.3581722,9.80352913 2.8,9.80352913 Z" id="矩形备份" fill="#FFFFFF"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

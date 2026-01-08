@@ -1,0 +1,74 @@
+.el-radio__inner {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #cdd4de;
+}
+
+.el-radio__label {
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: #253044 !important;
+  padding-left: 8px;
+}
+
+.el-radio__inner::after {
+  width: 8px;
+  height: 8px;
+}
+
+.el-radio__input.is-disabled .el-radio__inner {
+  background: #eef1f5;
+  border: 1px solid #cdd4de;
+}
+
+.el-radio__input.is-disabled.is-checked .el-radio__inner {
+  border: 4px solid #cdd4de;
+  background: #cdd4de;
+
+  &::after {
+    background: #fff;
+  }
+}
+
+.el-checkbox__inner {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.el-checkbox__label {
+  padding-left: 8px !important;
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: #333333 !important;
+}
+
+.el-checkbox__inner::after {
+  width: 5px;
+  top: 2px;
+}
+
+.el-checkbox__input.is-indeterminate .el-checkbox__inner::before {
+  height: 3px;
+  top: 6px;
+}
+
+.el-checkbox__input.is-disabled .el-checkbox__inner {
+  background: #eef1f5;
+  border-radius: 2px;
+  border: 1px solid #cdd4de;
+}
+
+.el-checkbox__input.is-disabled .el-checkbox__inner::after {
+  border-color: #cdd4de;
+}
+
+.ys-tree-node-checkBox {
+  width: 100% !important;
+  display: flex;
+  justify-content: space-between;
+  margin-right: 10px;
+  padding-top: 3px;
+}

@@ -1,0 +1,44 @@
+/deep/  .el-table td.el-table__cell>.cell, .el-table th.el-table__cell>.cell {
+  padding: 0!important;
+}
+
+/deep/ .el-table .el-table__cell {
+  height: 40px!important;
+}
+
+/deep/ .el-table td.el-table__cell>.cell,
+/deep/ .el-table th.el-table__cell>.cell {
+  padding-left: 0!important;
+  text-align: center!important;
+}
+
+/deep/ .el-table th.el-table__cell>.cell {
+  font-weight: normal!important;
+}
+.body {
+  padding-left: 0!important;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.star {
+  color: red;
+}
+.radio {
+  margin-right: 10px !important;
+}
+.total-orange {
+  color: #fd7218;
+}
+
+/deep/ .el-input--suffix .el-input__inner {
+  padding: 0!important;
+  text-align: center!important;
+}
+
+// /deep/.el-table .el-table__row .el-radio__inner::after{
+//   width: 7px!important;
+//   height: 7px!important;
+// }

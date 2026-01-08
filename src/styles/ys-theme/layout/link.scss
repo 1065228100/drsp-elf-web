@@ -1,0 +1,52 @@
+.el-link {
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+}
+.svg-icon.ys-link-export {
+  height: 14px !important;
+  width: 14px !important;
+  margin-left: 5px !important;
+  vertical-align: top !important;
+  margin-top: 2px !important;
+}
+
+.el-link.el-link--info {
+  color: $color-normal;
+  &.is-disabled {
+    color: rgba(0, 0, 0, 0.26);
+  }
+  &:hover {
+    color: rgba(0, 0, 0, 0.76);
+  }
+}
+
+.el-link.el-link--danger {
+  color: $color-error;
+  &:hover {
+    color: #f36d78;
+  }
+  &.is-disabled {
+    color: #f8b9be;
+  }
+}
+
+.el-link.el-link--warning {
+  color: $color-warning;
+  &:hover {
+    color: #f2995f;
+  }
+  &.is-disabled {
+    color: #f7c797;
+  }
+}
+
+.el-link.el-link--success {
+  color: $color-success;
+  &:hover {
+    color: #48c79c;
+  }
+  &.is-disabled {
+    color: #85dbbe;
+  }
+}

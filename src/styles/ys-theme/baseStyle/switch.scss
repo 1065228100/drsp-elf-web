@@ -1,0 +1,94 @@
+.el-switch {
+  width: 44px;
+  height: 22px;
+  .el-switch__core {
+    height: 22px;
+    width: 44px !important;
+    border: 1px solid #e3e3e3;
+    background: #e3e3e3;
+    &::after {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+.el-switch.is-checked .el-switch__core::after {
+  margin-left: -19px !important;
+}
+
+.ys-switch {
+  position: relative;
+  display: inline-block;
+
+  .check-mark,
+  .cross-mark {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: #fff;
+    z-index: 10;
+  }
+
+  .check-mark {
+    left: 8px;
+  }
+
+  .cross-mark {
+    color: #fff; /* × 的颜色 */
+    right: 8px;
+  }
+
+  .el-switch__label {
+    display: none; /* 隐藏默认的开关标签 */
+  }
+
+  .el-switch__core {
+    z-index: 1; /* 确保开关在前面 */
+  }
+
+  .el-switch__input {
+    z-index: 2; /* 确保开关输入在前面 */
+  }
+
+  .el-switch__label.is-checked + .check-mark {
+    display: inline-block; /* 显示√ */
+  }
+
+  .el-switch__label.is-checked + .cross-mark {
+    display: none; /* 隐藏× */
+  }
+}
+
+.el-switch:not(.is-checked).is-disabled .el-switch__core {
+  border: 1px solid #e8e8e8;
+  background: #e8e8e8;
+}
+
+.ys-switch--small {
+  .el-switch {
+    width: 34px;
+    height: 16px;
+    .el-switch__core {
+      width: 34px !important;
+      height: 16px;
+      &::after {
+        width: 12px;
+        height: 12px;
+      }
+    }
+  }
+  .el-switch.is-checked .el-switch__core::after {
+    margin-left: -13px !important;
+  }
+  .check-mark,
+  .cross-mark {
+    top: 8px;
+  }
+  .check-mark {
+    left: 5px;
+  }
+  .cross-mark {
+    right: 5px;
+  }
+}
